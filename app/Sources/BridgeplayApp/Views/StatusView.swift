@@ -735,7 +735,7 @@ struct StatusView: View {
         }
         let winecx = status.freeEngineState(FreeEngineWinecx.current.build)
         if !FreeEngineWinecx.isSupported {
-            // The WineCX runtime needs macOS 26: on Sequoia only the WineHQ engine is offered.
+            // FreeEngineWinecx.isSupported off: only the WineHQ engine is offered.
         } else if winecx == .missing, let offer = WinecxUpgrade.offer(snapshot) {
             // An older release is set up: it keeps running until this one is laid out.
             let new = StatusHero.engineName(offer.to)

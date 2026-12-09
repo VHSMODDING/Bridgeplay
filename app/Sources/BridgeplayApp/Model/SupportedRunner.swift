@@ -134,7 +134,7 @@ enum SupportedRunners {
                 )
             }
         }.filter { $0.tool.flavor != .fex || fexAvailable || kept.contains($0.name) }
-            // A WineCX engine copied over from Tahoe can't start on Sequoia, so Steam isn't offered it.
+            // FreeEngineWinecx.isSupported off: Steam is not offered WineCX tools.
             .filter { tool in
                 FreeEngineWinecx.isSupported || !FreeEngineWinecx.runnerBuilds.contains { $0.id == tool.build }
             }

@@ -108,11 +108,11 @@ enum FreeEngineWinecx {
 
     static let step = "Download free WineCX engine"
 
-    // Every WineCX runtime is built with minos 26.0, so dyld refuses it on Sequoia. There,
-    // Setup and Status fall back to the WineHQ engine (FreeEngine) and CrossOver's Rosetta tools.
-    static let isSupported = ProcessInfo.processInfo.isOperatingSystemAtLeast(
-        OperatingSystemVersion(majorVersion: 26, minorVersion: 0, patchVersion: 0)
-    )
+    // The WineCX runtimes carry minos 26.0, but dyld does not enforce it on the Mach-O files
+    // they ship: runtime 4.7.3 boots a prefix and opens windows on macOS 15.8, with
+    // Bridgeplay's own winemac, winebus, win32u and winecoreaudio laid in (docs/SEQUOIA.md).
+    // Set this to false to fall back to the WineHQ engine on Sequoia again.
+    static let isSupported = true
 
     // What the WineCX row installs. It gets its own tool, bridgeplay-proton-winecx-11.17, beside
     // the 11.15 release, which keeps bridgeplay-proton-winecx: every existing prefix is claimed by

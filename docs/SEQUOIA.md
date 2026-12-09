@@ -18,22 +18,34 @@ a few prebuilt Wine files.
 
 | Engine | Sequoia | Why |
 |---|---|---|
-| WineHQ 11.15 (DXMT, DXVK) | Yes | Gcenx's build and DXMT target older macOS. Setup installs it and makes it Steam's default |
+| WineCX 11.15 / 11.17 (msync, D3DMetal) | Yes, the default again | See below |
+| WineHQ 11.15 (DXMT, DXVK) | Yes | Gcenx's build and DXMT target older macOS |
 | CrossOver (Rosetta tools) | Yes, if your CrossOver version runs on Sequoia | Uses the CrossOver install on the Mac |
-| WineCX 11.15 / 11.17 | No, hidden | The winecx-gptk runtime is built with minos 26.0, so dyld refuses it |
 | CrossOver FEX (ARM64 Wine) | No, hidden | Needs macOS 26.5 |
 | MetalFX frame interpolation, Metal 4 | No | macOS 26 APIs; the built-in optical flow still works |
 
-`FreeEngineWinecx.isSupported` decides it: on Sequoia, Setup installs the WineHQ engine
-instead of WineCX, Status doesn't offer WineCX, Update Everything skips it, and WineCX tools
-copied over from a Tahoe install are not listed in Steam.
+### WineCX on Sequoia
 
-## Bringing WineCX to Sequoia
+The winecx-gptk runtimes carry minos 26.0 on 32 of their Mach-O files (`wineserver`, the
+`x86_64-unix/wine` preloader and the unix `.so` halves), and so do Bridgeplay's `winemac`,
+`winebus`, `win32u` and `winecoreaudio`. dyld does not refuse them on Sequoia. Tested on
+macOS 15.8.3 (24H241), Apple Silicon, under Rosetta, with runtime 4.7.3 (Wine 11.17) as
+downloaded, sha256 unchanged:
 
-Rebuild the winecx-gptk runtime and the `winemac`, `winebus`, `win32u` and `winecoreaudio`
-files in `Resources/` with `MACOSX_DEPLOYMENT_TARGET=15.0` (see `docs/WINECX.md` and
-`winemac-patch/README.md`), update their pins in `FreeEngineWinecx.swift` and
-`SignedPin.swift`, then drop the `isSupported` gate.
+- every unix `.so` loads (`dlopen` under `arch -x86_64`), with no missing symbol;
+- `wine --version`, `wineboot --init`, `wine cmd /c ver` and a Notepad window work, with and
+  without Bridgeplay's own four `.so` files laid in;
+- D3DMetal from GPTK 4.0 beta 3 (minos 14.0; only `libdxccontainer.dylib` says 26.4) loads.
+
+Not tested yet: a game through Steam, D3DMetal rendering a D3D12 game, msync under load.
+
+`FreeEngineWinecx.isSupported` is now `true`. Set it back to the macOS 26 check to fall back
+to the WineHQ engine on Sequoia: Setup then installs WineHQ instead, Status doesn't offer
+WineCX, Update Everything skips it and Steam isn't offered WineCX tools.
+
+If a Tahoe-only API turns up at run time, rebuild the runtime with
+`MACOSX_DEPLOYMENT_TARGET=15.0` in winecx-gptk's `build.yml` (its CI then flags every
+unguarded API), and the four `.so` files the same way (`docs/WINECX.md`).
 
 ## Building
 

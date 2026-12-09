@@ -530,7 +530,7 @@ final class SetupAssistant {
 
         set("engine", .running)
         runs = status.runsStarted
-        // WineCX needs macOS 26; Sequoia gets the WineHQ engine instead.
+        // FreeEngineWinecx.isSupported off: the WineHQ engine instead of WineCX.
         if FreeEngineWinecx.isSupported {
             await status.installWinecxEngine()
         } else {
