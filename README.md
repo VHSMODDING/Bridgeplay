@@ -26,6 +26,7 @@ What this fork changes:
 - The minimum system is macOS 15.0 everywhere: the app, the Setup Assistant, the build checks and the installer scripts.
 - The Setup Assistant installs the free WineCX engine with D3DMetal on Sequoia, as it does on Tahoe, and makes it Steam's default.
 - DXMT moves to the official 0.81 release from 3Shain, built for macOS 15.
+- The DXVK choice on the WineCX engine is now DXVK 3.2.1 (from MetalVulkan), which also runs DirectX 8 and 9 games, with the MoltenVK it needs. Older engines keep DXVK 1.10.3.
 - Updates come from this repository's releases, signed with its own key, and the in-app game reports and bug reports open on its GitHub.
 - Nothing else. Every other file is the original's, and the fork follows its releases.
 
@@ -33,6 +34,7 @@ What this fork changes:
 |---|---|
 | WineCX engine with D3DMetal (DirectX 11 and 12) | Works, with Game Porting Toolkit 4.0 beta 3 as the Setup Assistant downloads it |
 | WineCX engine with DXMT 0.81 (DirectX 10 and 11) | Works, per game, for games that prefer it over D3DMetal |
+| WineCX engine with DXVK 3.2.1 (DirectX 8, 9, 10 and 11) | Per game, new in this fork: tell us which games work |
 | WineHQ engine with DXMT and DXVK | Works |
 | Your own CrossOver, through its Rosetta tools | Works if your CrossOver version runs on Sequoia |
 | Built-in frame generation (optical flow) | Works |
@@ -131,7 +133,7 @@ The [guides on bridgeplay.dev](https://bridgeplay.dev/guides) cover installing B
 Bridgeplay runs inside the native macOS Steam client and registers itself as a Steam Play compatibility tool. Under the hood:
 
 - **Engine:** dappermint's prebuilt runtime ([winecx-gptk](https://github.com/dappermint/winecx-gptk)) of CodeWeavers' open-source WineCX 11.17 ([dappermint/winecx](https://github.com/dappermint/winecx)) with MSync, running under Rosetta 2. Bridgeplay does not include CrossOver. If you own CrossOver, Bridgeplay can run games on your copy instead.
-- **Graphics:** Apple's Game Porting Toolkit 4.0 beta 3 (D3DMetal). It is not stored in this repository; the Setup Assistant downloads its redistributables, which stay under Apple's own license (see Install). DXMT 0.81 and DXVK are available for games that prefer them, chosen per game in Steam.
+- **Graphics:** Apple's Game Porting Toolkit 4.0 beta 3 (D3DMetal). It is not stored in this repository; the Setup Assistant downloads its redistributables, which stay under Apple's own license (see Install). DXMT 0.81 and DXVK 3.2.1 (with DirectX 8 and 9) are available for games that prefer them, chosen per game in Steam.
 - **Extras:** NVAPI/NGX routing for DLSS on Apple's MetalFX, in-process frame generation on `CAMetalLayer`, per-game Game Mode, Retina back buffers and a controller layer for HID pads.
 
 <p align="center">
