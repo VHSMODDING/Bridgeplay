@@ -47,8 +47,8 @@ enum SignedPin {
         "ec6552a1316ec79db53e1a0cf492e2c8901ca5482aa0ef4b044076325b77a259":
             "63b1a2e4428b354e9bf046abae88ddb30c1ed7166f26c6ce385893dff1535f62",
         // winemac-winehq-11.15.so
-        "d95fe40b6321ba8a34933a6b394af6d75547220a7168896c357af3a32377b08f":
-            "fe3188214322d862ca54761fd9ab70b95afe5b670684a99284dd0b0b5101c383",
+        "ca90f3d438e4f678530e7ae7407ab034da31da9fd422d9a1c1f0fd38c4460123":
+            "4030526b3a57b7d6435cb29106a421ba1b264c51a10fbaf8b2b3693b3d71b23b",
     ]
 
     // The committed bytes, or the same code under any valid signature.

@@ -36,7 +36,7 @@ extension SystemStatus {
         let plan = Self.updatePlan(
             steam: snapshot.steam,
             hasRunner: snapshot.runner != .none,
-            winecx: freeEngineState(FreeEngineWinecx.current.build),
+            winecx: FreeEngineWinecx.isSupported ? freeEngineState(FreeEngineWinecx.current.build) : .missing,
             winehq: freeEngineState(FreeEngine.current.build)
         ).filter { includingSteamPatch || $0 != .steamPatch }
         guard !plan.isEmpty else { return }

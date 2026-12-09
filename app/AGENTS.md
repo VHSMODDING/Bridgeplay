@@ -3,7 +3,7 @@
 A SwiftPM package. Targets: `BridgeplayApp` (the app and its CLI flags, `Support/*Command.swift`),
 `BridgeplayUI` (shared views and fonts), `BridgeplayInstaller` and `BridgeplayInstallerCore` (the
 native installer, [docs/NATIVE-INSTALLER.md](../docs/NATIVE-INSTALLER.md)). Tests are in
-`app/Tests/`. The minimum is macOS 26.
+`app/Tests/`. The minimum is macOS 15 (Sequoia); see docs/SEQUOIA.md for what needs macOS 26.
 
 - **Tests:** run `make app-tests` from the repo root, not a bare `swift test`: it links
   Sparkle where the test bundle looks for it ([docs/BUILD-LOCAL.md](../docs/BUILD-LOCAL.md#sparkle-link-for-the-swift-tests)).

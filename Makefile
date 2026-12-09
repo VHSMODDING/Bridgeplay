@@ -3,7 +3,7 @@ ARCH     := arm64
 MIN_VER  := 15.0
 # The oldest macOS the product supports. mincheck holds every binary in the bundle
 # to it, MIN_VER above is only what the dylib and helpers are compiled for.
-MINCHECK_VER := 26.0
+MINCHECK_VER := 15.0
 GLASS_SDK := 26.0
 AVAIL    := -Werror=unguarded-availability-new
 

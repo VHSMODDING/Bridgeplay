@@ -202,6 +202,7 @@ final class SetupAssistant {
         default: false
         }
         return !(deployed && (snapshot.currentFreeEngines.contains(FreeEngineWinecx.current.build)
+            || snapshot.currentFreeEngines.contains(FreeEngine.current.build)
             || !snapshot.installedRunners.isEmpty))
     }
 
@@ -529,7 +530,12 @@ final class SetupAssistant {
 
         set("engine", .running)
         runs = status.runsStarted
-        await status.installWinecxEngine()
+        // WineCX needs macOS 26; Sequoia gets the WineHQ engine instead.
+        if FreeEngineWinecx.isSupported {
+            await status.installWinecxEngine()
+        } else {
+            await status.installFreeEngine()
+        }
         if status.runsStarted == runs {
             set("engine", .failed(Self.anotherTask))
             return
@@ -543,7 +549,10 @@ final class SetupAssistant {
         set("default", .running)
         // Quitting Steam and the config.vdf write stay off the main actor.
         do {
-            if let tool = FreeEngineWinecx.current.runner.tools.first?.name {
+            let engineTool = FreeEngineWinecx.isSupported
+                ? FreeEngineWinecx.current.runner.tools.first?.name
+                : SupportedRunners.build(id: FreeEngine.current.build)?.tools.first?.name
+            if let tool = engineTool {
                 try await Task.detached(priority: .userInitiated) { try Self.makeDefault(tool) }.value
             }
             set("default", .done)

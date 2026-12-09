@@ -108,6 +108,12 @@ enum FreeEngineWinecx {
 
     static let step = "Download free WineCX engine"
 
+    // Every WineCX runtime is built with minos 26.0, so dyld refuses it on Sequoia. There,
+    // Setup and Status fall back to the WineHQ engine (FreeEngine) and CrossOver's Rosetta tools.
+    static let isSupported = ProcessInfo.processInfo.isOperatingSystemAtLeast(
+        OperatingSystemVersion(majorVersion: 26, minorVersion: 0, patchVersion: 0)
+    )
+
     // What the WineCX row installs. It gets its own tool, bridgeplay-proton-winecx-11.17, beside
     // the 11.15 release, which keeps bridgeplay-proton-winecx: every existing prefix is claimed by
     // winecx-11.15, so the default tool only moves once 11.17 is verified on real games.

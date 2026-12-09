@@ -11,7 +11,7 @@
   <a href="https://bridgeplay.dev"><img alt="Website" src="https://img.shields.io/badge/bridgeplay.dev-000?style=for-the-badge&logo=safari&logoColor=white"></a>
   <a href="https://github.com/raymondchins/Bridgeplay/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/raymondchins/Bridgeplay?style=for-the-badge&logo=github&color=000&labelColor=1c1c1e"></a>
   <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple_Silicon-M1_or_later-000?style=for-the-badge&logo=apple&logoColor=white">
-  <img alt="macOS 26+" src="https://img.shields.io/badge/macOS-26%2B-000?style=for-the-badge">
+  <img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15%2B-000?style=for-the-badge">
   <a href="LICENSE"><img alt="License GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-000?style=for-the-badge"></a>
 </p>
 
@@ -90,7 +90,7 @@ The Setup Assistant's graphics download carries Apple's Game Porting Toolkit red
 | | |
 |---|---|
 | Mac | Apple Silicon, M1 or later. Intel Macs are not supported. |
-| macOS | 26 or later ([macOS version guide](https://bridgeplay.dev/guides/macos-version-requirements)) |
+| macOS | 15 Sequoia or later. On Sequoia some features are missing, see [docs/SEQUOIA.md](docs/SEQUOIA.md) |
 | Steam | A Steam account. Windows games install from Steam as usual. |
 | Download | About 630 MB: a 22 MB disk image, then about 610 MB that the Setup Assistant fetches: the WineCX engine (461 MB), Valve's Steam files (101 MB) and Apple's graphics with DXMT and DXVK (47 MB). Installing Rosetta 2 and Steam, and signing in to Steam, need internet. |
 

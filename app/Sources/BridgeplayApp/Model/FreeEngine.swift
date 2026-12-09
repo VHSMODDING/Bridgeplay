@@ -92,7 +92,7 @@ enum FreeEngine {
         bundleName: "WineHQ 11.15.app",
         wineTree: "Wine Devel.app/Contents/Resources/wine",
         renderer: dxmt,
-        macDriver: "d95fe40b6321ba8a34933a6b394af6d75547220a7168896c357af3a32377b08f",
+        macDriver: "ca90f3d438e4f678530e7ae7407ab034da31da9fd422d9a1c1f0fd38c4460123",
         stock: [
             "x86_64-windows/d3d10core.dll": "ff08e21a331e4160779ae140b0fd67c25f1557803b0f865467025a55e6133800",
             "x86_64-windows/d3d11.dll": "66d08df71bdb897b55d6f5d12f44b90846dec362641baab2100c0cdf6615c809",
