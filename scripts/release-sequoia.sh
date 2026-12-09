@@ -1,5 +1,5 @@
 #!/bin/sh
-# Publish build/Bridgeplay.app as the latest release of Bridgeplay for Sequoia
+# Publish out/Bridgeplay.app (make app) as the latest release of Bridgeplay for Sequoia
 # (VHSMODDING/Bridgeplay-for-Sequoia), which is what the app's updater reads
 # (SUFeedURL in app/Info.plist).
 #
@@ -20,7 +20,7 @@ repo=$(cd "$(dirname "$0")/.." && pwd)
 cd "$repo"
 
 slug=VHSMODDING/Bridgeplay-for-Sequoia
-app=build/Bridgeplay.app
+app=${APP:-out/Bridgeplay.app}
 out=out/sequoia
 sparkle=app/.build/artifacts/sparkle/Sparkle/bin
 ns=https://bridgeplay.dev/ns/appcast/1
