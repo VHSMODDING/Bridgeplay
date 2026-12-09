@@ -38,7 +38,7 @@ public struct InstallerDownloadProgress: Sendable, Equatable {
 /// A Bridgeplay release whose archive is authenticated by the public key shipped in the app.
 public struct InstallerRelease: Sendable, Equatable {
     public static let appcastURL = URL(
-        string: "https://github.com/raymondchins/Bridgeplay/releases/latest/download/appcast.xml"
+        string: "https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/latest/download/appcast.xml"
     )!
 
     public let build: Int
@@ -216,7 +216,12 @@ public struct InstallerRelease: Sendable, Equatable {
 
     static let maximumArchiveLength: Int64 = 1_073_741_824
 
-    static let encodedSigningKey = "KrO6vVqAJozBSnfrLuyhBU/Kfhg8klI8ftl7CQ2sV98="
+    // Bridgeplay for Sequoia's EdDSA key: it signs this fork's releases and appcast, and
+    // Info.plist's SUPublicEDKey is the same key.
+    static let encodedSigningKey = "zEy8j+meJ6ah/DB6iH/wEBVE2LwrnmzmYkisXXL11g4="
+    // Bridgeplay's key, which still signs the graphics download fetched from Bridgeplay's
+    // own releases (InstallerComponents).
+    static let encodedComponentsSigningKey = "KrO6vVqAJozBSnfrLuyhBU/Kfhg8klI8ftl7CQ2sV98="
 
     static func verify(_ data: Data, signature: Data, publicKey: Data) throws {
         do {
@@ -233,7 +238,7 @@ public struct InstallerRelease: Sendable, Equatable {
         guard url.scheme == "https", url.user == nil, url.password == nil,
               url.query == nil, url.fragment == nil, url.host == "github.com",
               url.port == nil || url.port == 443 else { return false }
-        return url.path.hasPrefix("/raymondchins/Bridgeplay/releases/download/")
+        return url.path.hasPrefix("/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/")
             && url.lastPathComponent == "Bridgeplay.zip"
     }
 
@@ -241,7 +246,7 @@ public struct InstallerRelease: Sendable, Equatable {
         url.scheme == "https" && url.host == "github.com" && (url.port == nil || url.port == 443)
             && url.user == nil && url.password == nil
             && url.query == nil && url.fragment == nil
-            && url.path == "/raymondchins/Bridgeplay/releases/latest/download/appcast.xml"
+            && url.path == "/VHSMODDING/Bridgeplay-for-Sequoia/releases/latest/download/appcast.xml"
     }
 
     private static func isGitHubResponseURL(_ url: URL) -> Bool {

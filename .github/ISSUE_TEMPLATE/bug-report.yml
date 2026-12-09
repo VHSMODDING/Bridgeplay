@@ -1,11 +1,11 @@
 name: Bug report
-description: Something in Bridgeplay doesn't work (setup, Steam, updates, controllers)
+description: Something in Bridgeplay for Sequoia doesn't work (setup, Steam, updates, controllers)
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Bridgeplay is a hobby project maintained part-time, so answers are best-effort and can take a while. If a game won't start, check the [compatibility list](https://bridgeplay.dev/compatibility) first; a game that doesn't run fits the Game report form better.
+        This is the tracker of **Bridgeplay for Sequoia**, the macOS 15 fork of Bridgeplay. It is maintained in spare time, so answers can take a while. On macOS 26 Tahoe, report to the original [Bridgeplay](https://github.com/raymondchins/Bridgeplay) instead. If a game won't start, check the [compatibility list](https://bridgeplay.dev/compatibility) first; a game that doesn't run fits the Game report form better.
   - type: textarea
     id: what
     attributes:

@@ -7,7 +7,7 @@ import Testing
 @Suite("Installer installation detection")
 struct InstallerServiceTests {
     private let signature = Data(repeating: 0xA5, count: 64)
-    private let archiveURL = URL(string: "https://github.com/raymondchins/Bridgeplay/releases/download/v3.5.0/Bridgeplay.zip")!
+    private let archiveURL = URL(string: "https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v3.5.0/Bridgeplay.zip")!
 
     private func temporaryDirectory() throws -> URL {
         let directory = FileManager.default.temporaryDirectory.appending(path: "BridgeplayInstallerTests-\(UUID())", directoryHint: .isDirectory)
@@ -52,7 +52,7 @@ struct InstallerServiceTests {
         return (propertyList as? [String: Any])?["CFBundleVersion"] as? String
     }
 
-    private func release(build: Int = 35, version: String = "3.5.0", minimumOS: String = "26.0",
+    private func release(build: Int = 35, version: String = "3.5.0", minimumOS: String = "15.0",
                          signature: Data? = nil, key: Curve25519.Signing.PrivateKey? = nil) throws -> InstallerRelease {
         try InstallerRelease(build: build, shortVersion: version, minimumOS: minimumOS,
                              archiveURL: archiveURL, archiveLength: 1234,
@@ -70,7 +70,7 @@ struct InstallerServiceTests {
         let data = try Data(contentsOf: archive)
         let signature = try key.signature(for: data)
         let release = try InstallerRelease(
-            build: Int(build)!, shortVersion: version, minimumOS: "26.0", archiveURL: archiveURL,
+            build: Int(build)!, shortVersion: version, minimumOS: "15.0", archiveURL: archiveURL,
             archiveLength: Int64(data.count), signature: signature,
             verificationKey: key.publicKey.rawRepresentation
         )
@@ -318,7 +318,7 @@ struct InstallerServiceTests {
         try writeApp(at: destination, version: "3.4.1", build: "34")
         let oldData = try Data(contentsOf: destination.appending(path: "Contents/Info.plist"))
         let expectedRelease = try InstallerRelease(
-            build: 35, shortVersion: "3.5.0", minimumOS: "26.0", archiveURL: archiveURL,
+            build: 35, shortVersion: "3.5.0", minimumOS: "15.0", archiveURL: archiveURL,
             archiveLength: release.archiveLength, signature: release.signature,
             verificationKey: key.publicKey.rawRepresentation
         )

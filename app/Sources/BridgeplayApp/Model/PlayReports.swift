@@ -1,10 +1,11 @@
+import BridgeplayUI
 import Foundation
 import Observation
 
-// One-tap compatibility reports. After a game session the app asks how it ran; the answer
-// goes to bridgeplay.dev/api/report, which posts it to GitHub Discussions for the player, so
-// no GitHub account is needed. With auto-share on, sessions whose outcome is clear from the
-// log are reported without asking.
+// One-tap compatibility reports. After a game session the app asks how it ran. In Bridgeplay
+// for Sequoia the answer opens a prefilled game report on the fork's GitHub, which the player
+// reviews and posts with their own account; auto-share needs a report server, so it is off.
+// With a ReportSender (tests), the answer goes to that endpoint instead, as in Bridgeplay.
 struct ReportPayload: Codable, Equatable, Sendable {
     enum Source: String, Codable, Sendable { case tap, auto }
 
@@ -278,14 +279,22 @@ final class PlayReports {
     private static let neverKey = "PlayReportsNeverAsk"       // [appID]
 
     init(defaults: UserDefaults = .standard, version: String = ProductVersion.short,
-         sender: @escaping @Sendable () -> ReportSender = { .standard }) {
+         sender: (@Sendable () -> ReportSender)? = nil) {
         self.defaults = defaults
         self.version = version
-        self.sender = sender
-        autoShare = defaults.bool(forKey: Self.autoShareKey) && defaults.bool(forKey: Self.consentKey)
+        viaGitHub = sender == nil
+        self.sender = sender ?? { .standard }
+        autoShare = sender != nil && defaults.bool(forKey: Self.autoShareKey) && defaults.bool(forKey: Self.consentKey)
     }
 
     private(set) var autoShare: Bool
+
+    // Reports open as GitHub issues on the fork rather than going to a report server.
+    let viaGitHub: Bool
+    // Automatic and silent reports need a report server.
+    var canAutoShare: Bool { !viaGitHub }
+    // At most this many reports open in the browser from one Report Your Games… answer.
+    nonisolated static let maxOpenedAtOnce = 10
 
     var hasConsent: Bool { defaults.bool(forKey: Self.consentKey) }
 
@@ -346,6 +355,7 @@ final class PlayReports {
     }
 
     func setAutoShare(_ on: Bool) {
+        guard canAutoShare else { return }
         if on, !hasConsent {
             consentRequest = .autoShare
             return
@@ -495,7 +505,7 @@ final class PlayReports {
         guard !scanning else { return }
         scanning = true
         finding = true
-        let sender = sender()
+        let sender = sender(), retry = !viaGitHub
         Task {
             defer { scanning = false }
             let chip = GameReport.chip(GameReport.thisMac.chip)
@@ -505,7 +515,7 @@ final class PlayReports {
             let found = await Task.detached { PlayReports.findSessions(prefixes: PrefixStore.all()) }.value
             handle(found)
             finding = false
-            await sender.retryPending()
+            if retry { await sender.retryPending() }
         }
     }
 
@@ -548,9 +558,15 @@ final class PlayReports {
                            issue: ReportIssue? = nil, bulk: Bool = false) {
         var machine = GameReport.thisMac
         machine.setup = GameReport.setup()
-        let sender = sender(), install = installID, consent = agreedConsent
+        let sender = sender(), install = installID, consent = agreedConsent, viaGitHub = viaGitHub
+        if viaGitHub && source == .auto { return }
         Task.detached {
+            var opened = 0
             for (item, status) in items {
+                if viaGitHub {
+                    guard opened < Self.maxOpenedAtOnce else { break }
+                    opened += 1
+                }
                 var machine = machine
                 if let reg = try? String(contentsOf: item.prefix.pfx.appending(path: "user.reg"), encoding: .utf8) {
                     machine.setup["retina"] = GameReport.retina(reg)
@@ -561,9 +577,28 @@ final class PlayReports {
                     name: item.prefix.title, appID: item.prefix.appID, status: status, source: source, session: item.session,
                     log: item.log.isEmpty ? nil : item.log, wineLog: item.wineLog, machine: machine, install: install,
                     note: note, issue: issue, record: record, consent: consent, bulk: bulk)
+                if viaGitHub {
+                    let url = Self.issue(for: payload, note: note, issue: issue)
+                    AppLog.note("play report: \(payload.appid) \(payload.status.rawValue): opening a game report on GitHub")
+                    await MainActor.run { HelpLinks.open(url) }
+                    continue
+                }
                 let outcome = await sender.submit(payload)
                 AppLog.note("play report: \(payload.appid) \(payload.status.rawValue) (\(payload.source.rawValue)): \(outcome)")
             }
         }
+    }
+
+    // The game report a payload opens on the fork's GitHub. The log is the redacted end of the
+    // launch log, short enough for the link.
+    nonisolated static func issue(for payload: ReportPayload, note: String?, issue: ReportIssue?) -> URL? {
+        let notes = [note?.trimmingCharacters(in: .whitespacesAndNewlines), issue.map { "Main problem: \($0.rawValue)" },
+                     payload.session]
+            .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n\n")
+        return GitHubIssue.gameReport(
+            name: payload.name, appID: payload.appid, status: payload.status.rawValue, engine: payload.engine,
+            backend: payload.backend, version: payload.version, chip: payload.chip, memory: payload.memory,
+            macOS: payload.macos, model: payload.model, notes: notes,
+            logs: String((payload.log ?? "").suffix(2500)))
     }
 }

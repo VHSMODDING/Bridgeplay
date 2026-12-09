@@ -1888,6 +1888,28 @@
         }
       }
     },
+    "A fork of Bridgeplay by Raymond Chin, itself a fork of NotProton" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un fork di Bridgeplay di Raymond Chin, a sua volta un fork di NotProton"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Форк Bridgeplay от Raymond Chin, который сам является форком NotProton"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raymond Chin 的 Bridgeplay 的分支，而 Bridgeplay 本身是 NotProton 的分支"
+          }
+        }
+      }
+    },
     "A game is running, so Bridgeplay won't restart. The update installs when you quit." : {
       "localizations" : {
         "it" : {
@@ -4487,6 +4509,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "仍在 Steam 中的 Bridgeplay 文件："
+          }
+        }
+      }
+    },
+    "Bridgeplay for Sequoia, a macOS 15 fork of Bridgeplay" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridgeplay for Sequoia, un fork di Bridgeplay per macOS 15"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridgeplay for Sequoia, форк Bridgeplay для macOS 15"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridgeplay for Sequoia，Bridgeplay 的 macOS 15 分支"
+          }
+        }
+      }
+    },
+    "Bridgeplay for Sequoia: Bridgeplay on macOS 15" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridgeplay for Sequoia: Bridgeplay su macOS 15"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridgeplay for Sequoia: Bridgeplay на macOS 15"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridgeplay for Sequoia：在 macOS 15 上运行的 Bridgeplay"
           }
         }
       }
@@ -8135,6 +8201,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "DualSense、Xbox、GameSir 等手柄无需映射界面即可使用。要连接手柄、允许 Steam 并测试按键，请打开边栏中的“控制器”。"
+          }
+        }
+      }
+    },
+    "Each answer opens a game report on Bridgeplay for Sequoia's GitHub in your browser. You check it and post it with your own GitHub account, and nothing is sent until you do. It has the game, how it ran, anything you write about it, your Mac's model, chip and memory, the macOS and Bridgeplay versions, the engine and backend, how the launch ended, and the end of the game's log. Your home folder, user and computer names, Steam account name, Steam ID and email addresses are removed from the log first." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni risposta apre nel browser una segnalazione del gioco sul GitHub di Bridgeplay for Sequoia. La controlli e la pubblichi con il tuo account GitHub, e nulla viene inviato finché non lo fai. Contiene il gioco, come è andato, quello che scrivi, il modello, il chip e la memoria del tuo Mac, le versioni di macOS e di Bridgeplay, il motore e il backend, come è terminato l'avvio e la parte finale del log del gioco. Dal log vengono prima rimossi la cartella Inizio, i nomi utente e del computer, il nome dell'account Steam, lo Steam ID e gli indirizzi email."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каждый ответ открывает в браузере отчёт об игре на GitHub Bridgeplay for Sequoia. Вы проверяете его и публикуете со своей учётной записью GitHub, и ничего не отправляется, пока вы этого не сделаете. В нём есть игра, как она работала, всё, что вы о ней напишете, модель, чип и память вашего Mac, версии macOS и Bridgeplay, движок и бэкенд, чем закончился запуск, и конец журнала игры. Из журнала заранее удаляются домашняя папка, имена пользователя и компьютера, имя учётной записи Steam, Steam ID и адреса электронной почты."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每次回答都会在浏览器中打开 Bridgeplay for Sequoia 的 GitHub 上的一份游戏报告。你检查后用自己的 GitHub 帐户发布，在你发布之前不会发送任何内容。报告包含游戏、运行情况、你写下的内容、Mac 的型号、芯片和内存、macOS 和 Bridgeplay 的版本、引擎和后端、启动如何结束，以及游戏日志的末尾。日志中的个人文件夹、用户名和电脑名称、Steam 帐户名、Steam ID 和电子邮件地址会先被移除。"
           }
         }
       }
@@ -21233,24 +21321,46 @@
         }
       }
     },
-    "Thanks to everyone who contributed on GitHub" : {
+    "Thanks to everyone who contributed to Bridgeplay" : {
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grazie a tutti quelli che hanno contribuito su GitHub"
+            "value" : "Grazie a tutti quelli che hanno contribuito a Bridgeplay"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Спасибо всем, кто помогал на GitHub"
+            "value" : "Спасибо всем, кто помогал Bridgeplay"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "感谢所有在 GitHub 上做出贡献的人"
+            "value" : "感谢所有为 Bridgeplay 做出贡献的人"
+          }
+        }
+      }
+    },
+    "Thanks! Post the report in your browser." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grazie! Pubblica la segnalazione nel browser."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спасибо! Опубликуйте отчёт в браузере."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "谢谢！请在浏览器中发布报告。"
           }
         }
       }
@@ -24604,6 +24714,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的 Mac"
+          }
+        }
+      }
+    },
+    "Your answer opens a game report on GitHub." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua risposta apre una segnalazione del gioco su GitHub."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш ответ открывает отчёт об игре на GitHub."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的回答会在 GitHub 上打开一份游戏报告。"
           }
         }
       }

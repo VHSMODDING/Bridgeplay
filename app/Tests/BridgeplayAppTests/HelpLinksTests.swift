@@ -20,7 +20,7 @@ struct HelpLinksTests {
         for url in [HelpLinks.guides, HelpLinks.faq, HelpLinks.compatibility] {
             #expect(readme.contains(url.absoluteString), "\(url) is not a page the README links")
         }
-        #expect(HelpLinks.releaseNotes.absoluteString == "https://github.com/raymondchins/Bridgeplay/releases")
+        #expect(HelpLinks.releaseNotes.absoluteString == "https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases")
     }
 
     @Test("Report a Problem opens a blank bug report with the version and a redacted log")

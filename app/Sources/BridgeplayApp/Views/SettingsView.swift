@@ -20,17 +20,20 @@ struct SettingsView: View {
             Section {
                 StatusRow(
                     title: "Bridgeplay \(ProductVersion.short)",
+                    value: String(localized: "Bridgeplay for Sequoia, a macOS 15 fork of Bridgeplay"),
                     action: StatusAction(label: String(localized: "Check for Updates…")) { AppUpdater.shared.check() }
                 )
             } header: {
                 Text(verbatim: "Bridgeplay")
             }
             BetaUpdatesSection()
-            Section("Privacy") {
-                StatusRow(
-                    title: String(localized: "Auto-Share Reports"),
-                    toggle: autoShare
-                )
+            if PlayReports.shared.canAutoShare {
+                Section("Privacy") {
+                    StatusRow(
+                        title: String(localized: "Auto-Share Reports"),
+                        toggle: autoShare
+                    )
+                }
             }
             Section("Troubleshooting") {
                 StatusRow(

@@ -13,7 +13,7 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <bridgeplay:containsBetas>81-85,87</bridgeplay:containsBetas>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/raymondchins/Bridgeplay/releases/download/v3.5.0/Bridgeplay.zip" length="4601" type="application/octet-stream" sparkle:edSignature="yxMC2ZuPR8zY+lIPj1GbvkKkxnIIbgp22EY6k336dLlLp49/Yie0XDUCY5Uy7DjTIED2erjuXY35hbXjVYLmCw=="/>
+            <enclosure url="https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v3.5.0/Bridgeplay.zip" length="4601" type="application/octet-stream" sparkle:edSignature="yxMC2ZuPR8zY+lIPj1GbvkKkxnIIbgp22EY6k336dLlLp49/Yie0XDUCY5Uy7DjTIED2erjuXY35hbXjVYLmCw=="/>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:

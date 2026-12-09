@@ -1,14 +1,16 @@
 name: Game report
-description: Report how a Windows game runs under Bridgeplay
+description: Report how a Windows game runs under Bridgeplay for Sequoia
 title: "[Game] <name> (<appid>)"
 labels: ["game-report"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Have Bridgeplay? You don't need this form.** After you play, the app asks how the game ran; one tap posts the report, log included, to [Compatibility reports](https://github.com/raymondchins/Bridgeplay/discussions/categories/compatibility-reports) and it counts on the [compatibility list](https://bridgeplay.dev/compatibility). Missed the question? Right-click the game on the Prefixes page and choose **Report This Game…**.
+        **Bridgeplay for Sequoia** is the macOS 15 fork of Bridgeplay. Report here how a game runs on Sequoia.
 
-        This form is for anyone reporting without the app. A maintainer checks it and adds the result to the list by hand. Bridgeplay is a hobby project maintained part-time, so that can take a while, and not every game can be fixed.
+        Have the app? After you play, it asks how the game ran, and your answer opens this form already filled in, with the end of the game's log. You check it and post it with your GitHub account. Missed the question? Right-click the game on the Prefixes page and choose **Report This Game…**.
+
+        Without the app, fill in the fields below. Results on macOS 26 Tahoe belong to the original [Bridgeplay](https://github.com/raymondchins/Bridgeplay).
 
         Working from a Bridgeplay checkout? Run `scripts/np-test-game.sh <appid> --stop` instead and attach the zipped `compat/runs/<appid>-<timestamp>/` folder.
   - type: input
@@ -91,7 +93,7 @@ body:
     id: macos
     attributes:
       label: macOS version
-      placeholder: macOS 26.1
+      placeholder: macOS 15.8
     validations:
       required: true
   - type: input

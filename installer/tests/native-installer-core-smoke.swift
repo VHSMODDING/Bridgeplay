@@ -5,7 +5,7 @@ import Foundation
 @main
 struct NativeInstallerCoreSmoke {
     private static let archiveURL = URL(
-        string: "https://github.com/raymondchins/Bridgeplay/releases/download/v3.5.0/Bridgeplay.zip"
+        string: "https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v3.5.0/Bridgeplay.zip"
     )!
 
     static func main() {
@@ -402,11 +402,11 @@ struct NativeInstallerCoreSmoke {
         _ = try InstallerRelease.parse(appcast: appcast(signature: signature, minimumOS: "26.0"))
         try expectInstallerError("wrong archive host") {
             _ = try InstallerRelease.parse(appcast: appcast(signature: signature,
-                                                            archive: "https://github.com.attacker.invalid/raymondchins/Bridgeplay/releases/download/v3.5.0/Bridgeplay.zip"))
+                                                            archive: "https://github.com.attacker.invalid/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v3.5.0/Bridgeplay.zip"))
         }
         try expectInstallerError("wrong archive path") {
             _ = try InstallerRelease.parse(appcast: appcast(signature: signature,
-                                                            archive: "https://github.com/raymondchins/Bridgeplay/releases/download/v3.5.0/Other.zip"))
+                                                            archive: "https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v3.5.0/Other.zip"))
         }
         try expectInstallerError("oversized archive length") {
             _ = try InstallerRelease.parse(appcast: appcast(signature: signature, length: "1073741825"))
@@ -484,7 +484,7 @@ struct NativeInstallerCoreSmoke {
             <sparkle:shortVersionString>\(version)</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/raymondchins/Bridgeplay/releases/download/v\(version)/Bridgeplay.zip"
+            <enclosure url="https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v\(version)/Bridgeplay.zip"
                        length="512" type="application/octet-stream" sparkle:edSignature="\(signature)" />
         </item>
 
@@ -494,7 +494,7 @@ struct NativeInstallerCoreSmoke {
     private static func appcast(
         signature: String,
         minimumOS: String = "26.0",
-        archive: String = "https://github.com/raymondchins/Bridgeplay/releases/download/v3.5.0/Bridgeplay.zip",
+        archive: String = "https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v3.5.0/Bridgeplay.zip",
         length: String = "512",
         version: String = "3.5.0",
         hardware: String? = "arm64",

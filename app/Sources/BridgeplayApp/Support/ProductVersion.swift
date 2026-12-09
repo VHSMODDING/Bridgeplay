@@ -49,8 +49,8 @@ enum ProductVersion {
 @MainActor
 enum AboutPanel {
 
-    // The standard panel already reads "Version 2.0.0 (32)"; the credits name what
-    // Bridgeplay is built on, point people to CrossOver, which funds Wine, and carry the
+    // The standard panel already reads "Version 2.0.0 (32)"; the credits name this fork and
+    // what it is built on, point people to CrossOver, which funds Wine, and carry the
     // GPL-3.0 no-warranty notice. The copyright line comes from Info.plist.
     static func show() {
         let centered = NSMutableParagraphStyle()
@@ -61,17 +61,21 @@ enum AboutPanel {
             .paragraphStyle: centered,
         ]
         let lines: [(text: String, link: String?)] = [
+            (String(localized: "Bridgeplay for Sequoia: Bridgeplay on macOS 15"),
+             "https://github.com/VHSMODDING/Bridgeplay-for-Sequoia"),
+            (String(localized: "A fork of Bridgeplay by Raymond Chin, itself a fork of NotProton"),
+             "https://github.com/raymondchins/Bridgeplay"),
             (ProductVersion.upstream.map { "Based on NotProton \($0)" } ?? "Based on NotProton",
              "https://github.com/NotProtonNot/NotProton"),
             (String(localized: "Runs on CodeWeavers' Wine and Apple's Game Porting Toolkit."), nil),
             (String(localized: "Support Wine: buy CrossOver"), "https://www.codeweavers.com/crossover"),
             (String(localized: "Thanks to NotProton's contributors"),
              "https://github.com/NotProtonNot/NotProton/graphs/contributors"),
-            (String(localized: "Thanks to everyone who contributed on GitHub"),
+            (String(localized: "Thanks to everyone who contributed to Bridgeplay"),
              "https://github.com/raymondchins/Bridgeplay/graphs/contributors"),
             (String(localized: "Free software under the GPL-3.0, with no warranty."), nil),
             (String(localized: "Read the license"),
-             "https://github.com/raymondchins/Bridgeplay/blob/main/LICENSE"),
+             "https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/blob/main/LICENSE"),
         ]
         let credits = NSMutableAttributedString()
         for line in lines {

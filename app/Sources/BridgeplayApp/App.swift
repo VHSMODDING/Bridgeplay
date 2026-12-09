@@ -195,8 +195,10 @@ struct BridgeplayApp: App {
             .disabled(prefixes.selectedPrefix == nil)
 
             Button("Report Your Games…") { PlayReports.shared.openBulk() }
-            Toggle("Share Play Reports Automatically", isOn: Binding(
-                get: { PlayReports.shared.autoShare }, set: { PlayReports.shared.setAutoShare($0) }))
+            if PlayReports.shared.canAutoShare {
+                Toggle("Share Play Reports Automatically", isOn: Binding(
+                    get: { PlayReports.shared.autoShare }, set: { PlayReports.shared.setAutoShare($0) }))
+            }
 
             Divider()
 

@@ -7,7 +7,7 @@ enum HelpLinks {
     static let guides = URL(string: "https://bridgeplay.dev/guides")!
     static let faq = URL(string: "https://bridgeplay.dev/faq")!
     static let compatibility = URL(string: "https://bridgeplay.dev/compatibility")!
-    static let releaseNotes = URL(string: "https://github.com/raymondchins/Bridgeplay/releases")!
+    static let releaseNotes = GitHubIssue.repository.appending(path: "releases")
     static let antiCheatAlternatives = URL(string: "https://bridgeplay.dev/guides/anti-cheat-on-mac#alternatives")!
 
     // The game's page. The site redirects "<anything>-<appid>" to the game's slug, whichever

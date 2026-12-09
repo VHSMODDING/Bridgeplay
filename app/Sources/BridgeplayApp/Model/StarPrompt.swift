@@ -1,4 +1,5 @@
 import AppKit
+import BridgeplayUI
 import Foundation
 import Observation
 
@@ -9,7 +10,7 @@ import Observation
 final class StarPrompt {
 
     static let shared = StarPrompt()
-    static let repository = URL(string: "https://github.com/raymondchins/Bridgeplay")!
+    static let repository = GitHubIssue.repository
     static let firstAfter = 3
     static let againAfter = 5
 

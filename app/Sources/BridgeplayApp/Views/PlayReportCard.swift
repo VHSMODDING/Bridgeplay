@@ -103,11 +103,17 @@ struct PlayReportCard: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 Text(question).font(BP.sans(13, .semibold))
-                Toggle("Auto-share", isOn: Binding(
-                    get: { reports.autoShare }, set: { reports.setAutoShare($0) }))
-                    .toggleStyle(.checkbox)
-                    .font(BP.sans(12))
-                    .foregroundStyle(BP.fg2)
+                if reports.canAutoShare {
+                    Toggle("Auto-share", isOn: Binding(
+                        get: { reports.autoShare }, set: { reports.setAutoShare($0) }))
+                        .toggleStyle(.checkbox)
+                        .font(BP.sans(12))
+                        .foregroundStyle(BP.fg2)
+                } else {
+                    Text("Your answer opens a game report on GitHub.")
+                        .font(BP.sans(12))
+                        .foregroundStyle(BP.fg2)
+                }
             }
         }
     }
@@ -154,8 +160,14 @@ struct PlayReportThanks: View {
             Image(systemName: "checkmark.circle.fill")
                 .foregroundStyle(BP.green)
                 .accessibilityHidden(true)
-            Text("Thanks! Report on its way.")
-                .font(BP.sans(13, .semibold))
+            Group {
+                if PlayReports.shared.viaGitHub {
+                    Text("Thanks! Post the report in your browser.")
+                } else {
+                    Text("Thanks! Report on its way.")
+                }
+            }
+            .font(BP.sans(13, .semibold))
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 16)
@@ -176,17 +188,23 @@ struct PlayReportConsent: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Share how your games run?")
                 .font(BP.sans(17, .semibold))
-            Text("Reports are posted publicly in Bridgeplay's GitHub Discussions and counted on the compatibility list. Each one has the game, how it ran, anything you write about it, your Mac's model, chip, GPU cores, memory and displays, whether it was on battery, in Low Power Mode or running hot, the macOS, Bridgeplay and Steam versions, the engine, backend and High Resolution setting, how the launch ended, and the game's logs. Your home folder, user and computer names, Steam account name, Steam ID and email addresses are removed from the logs first. You don't need a GitHub account. It also sends a random install ID. The server uses it for rate limits and publishes a code made from it that is different for every game, so your reports of one game count once and your games can't be linked to each other. The ID itself is never published. The server sees your IP, like any website.")
-                .foregroundStyle(BP.fg2)
-                .fixedSize(horizontal: false, vertical: true)
-            if reports.consentRequest != .autoShare {
-                Toggle("Share automatically after each game", isOn: $alsoAutoShare)
-                    .toggleStyle(.checkbox)
+            if !reports.canAutoShare {
+                Text("Each answer opens a game report on Bridgeplay for Sequoia's GitHub in your browser. You check it and post it with your own GitHub account, and nothing is sent until you do. It has the game, how it ran, anything you write about it, your Mac's model, chip and memory, the macOS and Bridgeplay versions, the engine and backend, how the launch ended, and the end of the game's log. Your home folder, user and computer names, Steam account name, Steam ID and email addresses are removed from the log first.")
+                    .foregroundStyle(BP.fg2)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text("Reports are posted publicly in Bridgeplay's GitHub Discussions and counted on the compatibility list. Each one has the game, how it ran, anything you write about it, your Mac's model, chip, GPU cores, memory and displays, whether it was on battery, in Low Power Mode or running hot, the macOS, Bridgeplay and Steam versions, the engine, backend and High Resolution setting, how the launch ended, and the game's logs. Your home folder, user and computer names, Steam account name, Steam ID and email addresses are removed from the logs first. You don't need a GitHub account. It also sends a random install ID. The server uses it for rate limits and publishes a code made from it that is different for every game, so your reports of one game count once and your games can't be linked to each other. The ID itself is never published. The server sees your IP, like any website.")
+                    .foregroundStyle(BP.fg2)
+                    .fixedSize(horizontal: false, vertical: true)
+                if reports.consentRequest != .autoShare {
+                    Toggle("Share automatically after each game", isOn: $alsoAutoShare)
+                        .toggleStyle(.checkbox)
+                }
+                Text("Automatic reports are sent only when the log makes the result clear. You can turn them off in the Prefix menu.")
+                    .font(BP.sans(12))
+                    .foregroundStyle(BP.fg3)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            Text("Automatic reports are sent only when the log makes the result clear. You can turn them off in the Prefix menu.")
-                .font(BP.sans(12))
-                .foregroundStyle(BP.fg3)
-                .fixedSize(horizontal: false, vertical: true)
             HStack {
                 Spacer()
                 Button("Cancel", role: .cancel) { reports.consentRequest = nil }

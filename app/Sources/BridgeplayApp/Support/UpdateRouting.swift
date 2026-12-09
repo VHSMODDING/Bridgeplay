@@ -32,7 +32,7 @@ enum BetaUpdates {
     static let enrolledKey = "BetaUpdates"
     static let betaFeedOverrideKey = "BetaFeedURLOverride"
     static let stableFeedOverrideKey = "StableFeedURLOverride"
-    static let betaFeedURL = "https://github.com/raymondchins/Bridgeplay/releases/download/beta-feed/appcast.xml"
+    static let betaFeedURL = "https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/beta-feed/appcast.xml"
     static let betaChannel = "beta"
     static let criticalChannel = "beta-critical"
     // The stable item's list of the betas it contains. Sparkle keys custom elements by their

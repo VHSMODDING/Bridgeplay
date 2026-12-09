@@ -63,7 +63,7 @@ struct StarPromptTests {
         let prompt = Self.prompt(defaults, opener: { opened.append($0) })
         await Self.show(prompt)
         prompt.star()
-        #expect(opened == [URL(string: "https://github.com/raymondchins/Bridgeplay")!])
+        #expect(opened == [URL(string: "https://github.com/VHSMODDING/Bridgeplay-for-Sequoia")!])
         #expect(!prompt.pending)
         for _ in 0..<10 { StarPrompt.countLaunch(in: defaults) }
         #expect(!Self.prompt(defaults).due)

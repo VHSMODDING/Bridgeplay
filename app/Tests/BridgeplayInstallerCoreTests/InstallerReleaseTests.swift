@@ -5,7 +5,7 @@ import Testing
 
 @Suite("Installer release validation")
 struct InstallerReleaseTests {
-    private let validURL = URL(string: "https://github.com/raymondchins/Bridgeplay/releases/download/v3.5.0/Bridgeplay.zip")!
+    private let validURL = URL(string: "https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v3.5.0/Bridgeplay.zip")!
     private let signature = Data(repeating: 0xA5, count: 64)
 
     private func release(
@@ -27,7 +27,7 @@ struct InstallerReleaseTests {
     }
 
     private func appcast(
-        url: String = "https://github.com/raymondchins/Bridgeplay/releases/download/v3.5.0/Bridgeplay.zip",
+        url: String = "https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v3.5.0/Bridgeplay.zip",
         length: String = "1234",
         build: String = "35",
         version: String = "3.5.0",
@@ -62,13 +62,13 @@ struct InstallerReleaseTests {
     }
 
     @Test(arguments: [
-        "http://github.com/raymondchins/Bridgeplay/releases/download/v3.5.0/Bridgeplay.zip",
-        "https://github.com.attacker.invalid/raymondchins/Bridgeplay/releases/download/v3.5.0/Bridgeplay.zip",
-        "https://attacker.invalid/raymondchins/Bridgeplay/releases/download/v3.5.0/Bridgeplay.zip",
-        "https://github.com/raymondchins/Bridgeplay/releases/download/v3.5.0/Other.zip",
-        "https://user@github.com/raymondchins/Bridgeplay/releases/download/v3.5.0/Bridgeplay.zip",
-        "https://github.com/raymondchins/Bridgeplay/releases/download/v3.5.0/Bridgeplay.zip?redirect=attacker.invalid",
-        "https://github.com:444/raymondchins/Bridgeplay/releases/download/v3.5.0/Bridgeplay.zip",
+        "http://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v3.5.0/Bridgeplay.zip",
+        "https://github.com.attacker.invalid/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v3.5.0/Bridgeplay.zip",
+        "https://attacker.invalid/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v3.5.0/Bridgeplay.zip",
+        "https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v3.5.0/Other.zip",
+        "https://user@github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v3.5.0/Bridgeplay.zip",
+        "https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v3.5.0/Bridgeplay.zip?redirect=attacker.invalid",
+        "https://github.com:444/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v3.5.0/Bridgeplay.zip",
     ])
     func rejectsUntrustedArchiveURL(_ input: String) throws {
         let url = try #require(URL(string: input))
@@ -119,7 +119,7 @@ struct InstallerReleaseTests {
             <sparkle:shortVersionString>\(version)</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             \(hardware.map { "<sparkle:hardwareRequirements>\($0)</sparkle:hardwareRequirements>" } ?? "")
-            <enclosure url="https://github.com/raymondchins/Bridgeplay/releases/download/v\(version)/Bridgeplay.zip"
+            <enclosure url="https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/v\(version)/Bridgeplay.zip"
                        length="1234" type="application/octet-stream"
                        sparkle:edSignature="\(Data(repeating: 0xA5, count: 64).base64EncodedString())" />
         </item>
@@ -222,8 +222,8 @@ struct InstallerReleaseTests {
     }
 
     @Test(arguments: [
-        "https://github.com/raymondchins/Bridgeplay/releases/download/appcast.xml",
-        "https://github.com:444/raymondchins/Bridgeplay/releases/latest/download/appcast.xml",
+        "https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/appcast.xml",
+        "https://github.com:444/VHSMODDING/Bridgeplay-for-Sequoia/releases/latest/download/appcast.xml",
     ])
     func rejectsUntrustedAppcastPath(_ input: String) async throws {
         let url = try #require(URL(string: input))

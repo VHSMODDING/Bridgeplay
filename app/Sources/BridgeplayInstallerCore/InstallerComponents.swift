@@ -23,7 +23,7 @@ public struct InstallerComponents: Sendable, Equatable {
     var archiveURL = Self.archiveURL
 
     public init(signatureFile text: String) throws {
-        try self.init(signatureFile: text, verificationKey: Data(base64Encoded: InstallerRelease.encodedSigningKey)!)
+        try self.init(signatureFile: text, verificationKey: Data(base64Encoded: InstallerRelease.encodedComponentsSigningKey)!)
     }
 
     init(signatureFile text: String, verificationKey: Data) throws {
