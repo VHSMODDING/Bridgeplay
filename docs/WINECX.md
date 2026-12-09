@@ -130,7 +130,9 @@ The engine root (`…/WineCX 11.17.app/Contents/SharedSupport/CrossOver`, cloned
 lib/wine/x86_64-unix/winemetal.so                 DXMT master, replacing the archive's
 lib/wine/{x86_64,i386}-windows/winemetal.dll      DXMT master, replacing the archive's
 lib/notproton-backends/dxmt/{x86_64,i386}-windows/{d3d11,d3d10core,dxgi}.dll   DXMT master, marker stripped
-lib/notproton-backends/dxvk/{x86_64,i386}-windows/{d3d11,d3d10core}.dll        from the archive
+lib/notproton-backends/dxvk/{x86_64,i386}-windows/{d3d11,d3d10core}.dll        11.15: from the archive
+lib/notproton-backends/dxvk/{x86_64,i386}-windows/{d3d8,d3d9,d3d10core,d3d11,dxgi}.dll   11.17, 11.23: DXVK 3.2.1 (FreeEngine.dxvkMetalVulkan)
+lib/notproton-backends/dxvk/moltenvk/libMoltenVK.dylib   11.17, 11.23: MetalVulkan's MoltenVK 1.4.3, for the dxvk backend only
 lib/wine/x86_64-unix/winemac.so                   Retina fix, replacing the archive's (below)
 lib/wine/x86_64-unix/winebus.so                   11.15, 11.17: built with SDL2, replacing the archive's (Controllers)
 lib/wine/x86_64-windows/winebus.sys               11.17, 11.23: map-key fix, replacing the archive's (Controllers)
@@ -555,9 +557,16 @@ folder.
   not compared, because no stock 11.15 `ntdll.dll` was built locally. `RunnerPatcher` replaces
   winecx's own `lsteamclient` with the bridge's. The bridge has no wineserver-protocol
   component.
-- **DXVK.** The archive's DXVK has no `dxgi.dll` for either arch. A 32-bit game on DXVK paired
-  with Wine's dxgi can fail with "Adapter is not a DXVK adapter" (winecx-gptk `build.yml`
-  comment).
+- **DXVK.** 11.15 takes the archive's DXVK, which has no `dxgi.dll` for either arch; a 32-bit
+  game on it paired with Wine's dxgi can fail with "Adapter is not a DXVK adapter" (winecx-gptk
+  `build.yml` comment). 11.17 and 11.23 download DXVK 3.2.1 from MetalVulkan 9.2 instead
+  (`dxvk-metalvulkan-v9.2.tar.gz` on this fork's release of the same name, the upstream files
+  repacked from zstd): `d3d8`, `d3d9`, `d3d10core`, `d3d11` and `dxgi` for both arches, and the
+  MoltenVK 1.4.3 it needs (minos 15.0). On the `dxvk` backend the run script sets
+  `CX_ACTIVE_GRAPHICS_BACKEND=wined3d` and `CX_LIBVULKAN` to that MoltenVK: winecx's win32u
+  dlopens `CX_LIBVULKAN` instead of `libMoltenVK.dylib` only for `wined3d`, and reads the
+  variable nowhere else. MetalVulkan's own `metalvulkan.dll` is not installed; DXVK loads it only
+  when present and otherwise uses Wine's Vulkan.
 - **Licences.** Wine is LGPL-2.1+, DXMT master LGPL-2.1+ (source at
   https://github.com/3Shain/dxmt/tree/e94c312f5c054263acf261cfa109edf13e757587), DXVK zlib, MoltenVK Apache-2.0. The tarball also
   bundles nixpkgs libraries: ffmpeg 7.1.1 built `--enable-gpl` with x264/x265 (GPL-3.0+),

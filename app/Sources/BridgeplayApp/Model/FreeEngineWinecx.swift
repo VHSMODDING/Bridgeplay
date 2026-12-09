@@ -40,11 +40,14 @@ struct WinecxRelease: Sendable {
     let bundleName: String
     // Path of the Wine tree inside the archive.
     let wineTree: String
-    // DXVK, copied out of the archive. The archive's DXMT 0.80 is not used.
+    // DXVK, copied out of the archive. The archive's DXMT 0.80 is not used. Empty when
+    // dxvkDownload replaces it.
     let backends: [WinecxBackendFile]
     // DXMT, from its own tarball: the D3D DLLs as natives under lib/notproton-backends/dxmt,
     // the winemetal pair over the archive's in lib/wine.
     let renderer: RendererRelease
+    // DXVK from its own tarball, laid out under lib/notproton-backends/dxvk (FreeEngine.dxvkMetalVulkan).
+    var dxvkDownload: BackendRelease? = nil
     // lib/wine/x86_64-windows/<name> -> sha256 of Wine's own copy, for the four DLLs a linked
     // Game Porting Toolkit replaces (WinecxD3DMetal.forwarders).
     let d3dStock: [String: String]
@@ -178,8 +181,9 @@ enum FreeEngineWinecx {
         ],
         bundleName: "WineCX 11.17.app",
         wineTree: "Libraries/Wine",
-        backends: dxvk,
+        backends: [],
         renderer: FreeEngine.dxmt,
+        dxvkDownload: FreeEngine.dxvkMetalVulkan,
         d3dStock: [
             "d3d10.dll": "9a9efe0cdaad2f41b0c5fe0f216c97720cdf82b21fbbb6e59f361112cdc4ccc3",
             "d3d11.dll": "0a3d9e758a491c99d34dce1aa4ee744671d1faeef498c6dfc5d26eecb9dff7ec",
@@ -388,8 +392,9 @@ enum FreeEngineWinecx {
         ],
         bundleName: "WineCX 11.23.app",
         wineTree: "Libraries/Wine",
-        backends: dxvk,
+        backends: [],
         renderer: FreeEngine.dxmt,
+        dxvkDownload: FreeEngine.dxvkMetalVulkan,
         d3dStock: [
             "d3d10.dll": "1b271788fda6e9fe52fe0b20687e2d4c3f67f82028949e80887943aca69744c0",
             "d3d11.dll": "d0153b57b92c9ead257d13c2e010c2319404966b528de6de36df9e2983e42d2d",
@@ -693,6 +698,9 @@ enum FreeEngineWinecx {
         for path in release.renderer.files.keys {
             table[release.renderer.installPath(of: path)] = release.renderer.installedHash(of: path)
         }
+        if let dxvk = release.dxvkDownload {
+            for (path, hash) in dxvk.files { table["\(FreeEngine.dxvkDirectory)/\(path)"] = hash }
+        }
         return table
     }
 
@@ -757,8 +765,16 @@ enum FreeEngineWinecx {
             into: FreeEngine.downloads, step: step, from: "GitHub",
             report: { report(.downloading($0)) }
         )
+        var dxvk: URL?
+        if let download = release.dxvkDownload {
+            dxvk = try await PinnedDownload.obtain(
+                file: download.archive, sha256: download.sha256, bases: download.bases,
+                into: FreeEngine.downloads, step: step, from: "GitHub",
+                report: { report(.downloading($0)) }
+            )
+        }
         report(.unpacking)
-        return try unpack(archive, renderer: renderer, release: release, engines: engines)
+        return try unpack(archive, renderer: renderer, dxvk: dxvk, release: release, engines: engines)
     }
 
     // Without a renderer archive (tests only) the engine gets no DXMT and does not count
@@ -766,6 +782,7 @@ enum FreeEngineWinecx {
     static func unpack(
         _ archive: URL,
         renderer: URL?,
+        dxvk: URL? = nil,
         release: WinecxRelease,
         engines: URL,
         gptkRoots: [URL] = WinecxD3DMetal.searchRoots()
@@ -813,6 +830,19 @@ enum FreeEngineWinecx {
             try FreeEngine.installRenderer(
                 release.renderer, from: unpacked.appending(path: release.renderer.tree, directoryHint: .isDirectory),
                 root: root, step: step)
+        }
+        if let dxvk, let download = release.dxvkDownload {
+            let unpacked = staging.appending(path: "dxvk", directoryHint: .isDirectory)
+            try fm.createDirectory(at: unpacked, withIntermediateDirectories: true)
+            try untar(dxvk, into: unpacked)
+            let tree = unpacked.appending(path: download.tree, directoryHint: .isDirectory)
+            for (path, hash) in download.files.sorted(by: { $0.key < $1.key }) {
+                let source = tree.appending(path: path)
+                guard Digest.sha256IfPresent(source) == hash else {
+                    throw StepFailure(step: step, detail: "\(download.archive) has no pinned \(path).")
+                }
+                try FreeEngine.place(source, at: root.appending(path: "\(FreeEngine.dxvkDirectory)/\(path)"))
+            }
         }
         try Data("\(release.build)\n".utf8).write(to: msyncMarker(in: root))
 

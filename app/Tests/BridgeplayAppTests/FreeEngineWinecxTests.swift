@@ -81,7 +81,8 @@ struct FreeEngineWinecxTests {
 
     @Test("Backends follow the compat_run.sh layout and never shadow lib/wine")
     func backendLayout() {
-        let backends = FreeEngineWinecx.current.backends
+        // 11.15 still takes DXVK out of the runtime archive; 11.17 and 11.23 download it.
+        let backends = FreeEngineWinecx.previous.backends
         #expect(!backends.isEmpty)
         #expect(Set(backends.map(\.destination)).count == backends.count)
         for file in backends {
@@ -108,6 +109,18 @@ struct FreeEngineWinecxTests {
         #expect(table["lib/wine/x86_64-unix/winemetal.so"] == FreeEngine.dxmt.files["x86_64-unix/winemetal.so"])
         #expect(table[FreeEngine.macDriverPath] == FreeEngineWinecx.current.macDriver)
         #expect(Set(FreeEngineWinecx.current.d3dStock.keys) == Set(WinecxD3DMetal.forwarders))
+        // DXVK 3.2 with D3D8 and D3D9, its dxgi and the MoltenVK compat_run.sh hands win32u.
+        #expect(FreeEngineWinecx.current.backends.isEmpty)
+        let dxvk = try? #require(FreeEngineWinecx.current.dxvkDownload)
+        #expect(dxvk?.archive == "dxvk-metalvulkan-v9.2.tar.gz")
+        for arch in ["x86_64-windows", "i386-windows"] {
+            for dll in ["d3d8", "d3d9", "d3d10core", "d3d11", "dxgi"] {
+                #expect(table["lib/notproton-backends/dxvk/\(arch)/\(dll).dll"] == dxvk?.files["\(arch)/\(dll).dll"])
+            }
+        }
+        #expect(table["lib/notproton-backends/dxvk/moltenvk/libMoltenVK.dylib"] != nil)
+        #expect(FreeEngineWinecx.v1123.dxvkDownload?.sha256 == dxvk?.sha256)
+        #expect(FreeEngineWinecx.previous.dxvkDownload == nil)
         #expect(FreeEngineWinecx.msyncMarker(in: URL(filePath: "/r")).path(percentEncoded: false)
             == "/r/.notproton-msync")
         #expect(WinecxD3DMetal.enabledMarker(in: URL(filePath: "/r")).path(percentEncoded: false)
@@ -731,6 +744,13 @@ struct FreeEngineWinecxTests {
             file: dxmt.archive, sha256: dxmt.sha256, bases: dxmt.bases,
             into: FreeEngine.downloads, step: FreeEngineWinecx.step, from: "GitHub"
         )
+        var dxvk: URL?
+        if let download = release.dxvkDownload {
+            dxvk = try await PinnedDownload.obtain(
+                file: download.archive, sha256: download.sha256, bases: download.bases,
+                into: FreeEngine.downloads, step: FreeEngineWinecx.step, from: "GitHub"
+            )
+        }
         let fm = FileManager.default
         let base = try makeDirectory("real")
         defer { try? fm.removeItem(at: base) }
@@ -738,7 +758,7 @@ struct FreeEngineWinecxTests {
         let engines = base.appending(path: "engines")
         let gptk = try makePayload(in: base.appending(path: "gptk"))
         let install = try FreeEngineWinecx.unpack(
-            archive, renderer: renderer, release: release, engines: engines, gptkRoots: [gptk]
+            archive, renderer: renderer, dxvk: dxvk, release: release, engines: engines, gptkRoots: [gptk]
         )
         guard case .supported(let build) = install.support else {
             Issue.record("unpacked engine is \(install.support)")

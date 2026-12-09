@@ -170,8 +170,8 @@ logged and the game still starts. The run log
 
 | Name | What runs D3D10/11 | D3D12 |
 | --- | --- | --- |
-| `dxmt` | DXMT master (Metal), the default without D3DMetal | does not work |
-| `dxvk` | DXVK-macOS (MoltenVK); the engine's own `dxgi` stays builtin | vkd3d, or D3DMetal |
+| `dxmt` | DXMT 0.81 (Metal), the default without D3DMetal | does not work |
+| `dxvk` | WineCX 11.17 and 11.23: DXVK 3.2.1 from MetalVulkan 9.2 with its own `dxgi`, and D3D8 and D3D9 too, on the MoltenVK it ships (`CX_LIBVULKAN`, this backend only). Other engines: DXVK-macOS 1.10.3, D3D10/11 only, the engine's own `dxgi` stays builtin | vkd3d, or D3DMetal |
 | `wined3d` | Wine's own DLLs, not on an engine with D3DMetal | vkd3d |
 | `d3dmetal` | Apple D3DMetal, on the WineCX engine with a linked Game Porting Toolkit; the default there | D3DMetal |
 

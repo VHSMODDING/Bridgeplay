@@ -1987,7 +1987,7 @@ rockstar_shim_folders() {
         if [ "$name" = dxgi.dll ]; then
           # SanAndreas.exe imports dxgi.dll statically, so DXVK's goes beside it as dxgi.dll.
           [ "$dir" = "$win64" ] || continue
-          src=$shim/dxgx.dll
+          src=$rockstar_dxgi
           want=$dxgi_wanted
         elif [ "$dir" = "$win64" ]; then
           # The shim acts only in SocialClubHelper.exe and GTA5.exe, so the exe folder never
@@ -2079,6 +2079,23 @@ rockstar_shim_folders() {
   )
 }
 
+# DXVK 3.2 (FreeEngine.dxvkMetalVulkan) ships the MoltenVK it needs in dxvk/moltenvk/. WineCX's
+# win32u dlopens CX_LIBVULKAN instead of its own libMoltenVK.dylib only while
+# CX_ACTIVE_GRAPHICS_BACKEND is wined3d, which changes nothing else there. Only this backend
+# uses Vulkan, so every other game keeps the engine's MoltenVK.
+use_backend_moltenvk() {
+  mvk="$backend_root/dxvk/moltenvk/libMoltenVK.dylib"
+  [ "$backend" = dxvk ] && [ -f "$mvk" ] || return 0
+  if [ -n "${CX_ACTIVE_GRAPHICS_BACKEND:-}" ] && [ "$CX_ACTIVE_GRAPHICS_BACKEND" != wined3d ]; then
+    graphics_log "dxvk: CX_ACTIVE_GRAPHICS_BACKEND=$CX_ACTIVE_GRAPHICS_BACKEND is set, the engine's MoltenVK stays"
+    return 0
+  fi
+  CX_ACTIVE_GRAPHICS_BACKEND=wined3d
+  CX_LIBVULKAN=$mvk
+  export CX_ACTIVE_GRAPHICS_BACKEND CX_LIBVULKAN
+  graphics_log "dxvk: Vulkan through ${mvk#"$CX_ROOT/"}"
+}
+
 # Rockstar Games Launcher and GTA V Legacy (ROCKSTAR_SHIM=1, rockstar-shim/): a version.dll
 # next to SocialClubHelper.exe makes the launcher's CEF windows draw on winemac, and the one
 # next to the game hands GTA5.exe DXVK's dxgi on the dxvk backend. Unreal's exe folder
@@ -2088,13 +2105,17 @@ rockstar_shim_folders() {
 # that file put back, unless another launch is using the folder.
 stage_rockstar_shim() {
   shim="$backend_root/rockstar-shim/x86_64-windows"
+  # DXVK's dxgi: the dxvk backend's own when it ships one (DXVK 3.2 never mixes with
+  # another version's d3d11), else dxgx.dll, DXVK-macOS 1.10.3's.
+  rockstar_dxgi="$shim/dxgx.dll"
+  [ ! -f "$backend_root/dxvk/x86_64-windows/dxgi.dll" ] || rockstar_dxgi="$backend_root/dxvk/x86_64-windows/dxgi.dll"
   social_club="$WINEPREFIX/drive_c/Program Files/Rockstar Games/Social Club"
   shim_wanted=0
   dxgi_wanted=0
   own_mark=""
   if [ "$gamefix_rockstar_shim" = 1 ] && [ "$verb" = waitforexitandrun ]; then
     [ ! -f "$shim/version.dll" ] || shim_wanted=1
-    [ "$shim_wanted" = 0 ] || [ "$backend" != dxvk ] || [ ! -f "$shim/dxgx.dll" ] || dxgi_wanted=1
+    [ "$shim_wanted" = 0 ] || [ "$backend" != dxvk ] || [ ! -f "$rockstar_dxgi" ] || dxgi_wanted=1
   elif [ "$gamefix_rockstar_shim" = 1 ]; then
     # Helpers (verb run) leave the game's files as they are.
     return 0
@@ -2132,14 +2153,14 @@ stage_rockstar_shim() {
     || { [ -n "$win64" ] && rockstar_dxgi_copy "$win64/dxgi.dll"; } || exec 5>&-
   gamefix_dlloverrides="${gamefix_dlloverrides:+$gamefix_dlloverrides;}version=n,b"
   # dxgx.dll is DXVK's dxgi under a name the backend's dxgi=b does not cover.
-  if [ "$backend" = dxvk ] && [ -f "$shim/dxgx.dll" ]; then
-    NOTPROTON_ROCKSTAR_DXGI="Z:$(printf '%s' "$shim/dxgx.dll" | tr / '\134')"
+  if [ "$backend" = dxvk ] && [ -f "$rockstar_dxgi" ]; then
+    NOTPROTON_ROCKSTAR_DXGI="Z:$(printf '%s' "$rockstar_dxgi" | tr / '\134')"
     export NOTPROTON_ROCKSTAR_DXGI
     graphics_log "rockstar-shim: GTA5.exe gets DXVK's dxgi"
   fi
   # An Unreal game links dxgi.dll statically: DXVK's copy beside its exe, native first. Only
   # when it is there (a user's own dxgi.dll left alone is not ours to load first).
-  if [ "$dxgi_wanted" = 1 ] && [ -n "$win64" ] && rockstar_shim_copy "$shim/dxgx.dll" "$win64/dxgi.dll"; then
+  if [ "$dxgi_wanted" = 1 ] && [ -n "$win64" ] && rockstar_shim_copy "$rockstar_dxgi" "$win64/dxgi.dll"; then
     gamefix_dlloverrides="${gamefix_dlloverrides:+$gamefix_dlloverrides;}dxgi=n,b"
     graphics_log "rockstar-shim: DXVK's dxgi staged beside the game exe, dxgi=n,b"
   fi
@@ -5572,6 +5593,7 @@ fi
 mark "graphics backend"
 select_backend "$1"
 activate_backend || true
+use_backend_moltenvk || true
 record_backend || true
 stage_rockstar_shim || true
 stage_hwgl_shim || true
@@ -6225,7 +6247,7 @@ else
   echo "=== client staged no overlay renderer, overlay disabled ===" >> "$log" 2>&1 || true
 fi
 set -- --args "$shim_exe" "$@"
-for name in $(env | LC_ALL=C sed -nE 's/^(CX_APPLEGPTK_LIBD3DSHARED_PATH|SDL_GAMECONTROLLERCONFIG(_FILE)?|SDL_JOYSTICK_MFI|SDL_JOYSTICK_IOUSBXINPUT|WINE_LARGE_ADDRESS_AWARE|WINE_CPU_TOPOLOGY|CX_FWD_COMPAT_GL_CTX|Steam[A-Za-z0-9]*|(CX_GRAPHICS|D3DM_|DXMT_|DXVK_|FEX_|MVK_|VKD3D_|STAGING_|MTL_|ROSETTA_)[A-Z0-9_]*|NOTPROTON_FRAMEGEN(_[A-Z]+)?|NOTPROTON_PERF_OVERLAY|NOTPROTON_BENCH|NOTPROTON_FPS_LIMIT(_OFF)?|NOTPROTON_SCALING_FILTER|NOTPROTON_SUSTAINED|NOTPROTON_QUICK_SETTINGS|NOTPROTON_NGX_SIGNER|NOTPROTON_NVAPI_DRIVER|NOTPROTON_DRIVER_VERSION|NOTPROTON_STDOUT_NULL|NOTPROTON_VSYNC|NOTPROTON_HIDE_WINE_EXPORTS|NOTPROTON_ROCKSTAR_DXGI|CX_ACTIVE_GRAPHICS_BACKEND)=.*/\1/p'); do
+for name in $(env | LC_ALL=C sed -nE 's/^(CX_APPLEGPTK_LIBD3DSHARED_PATH|SDL_GAMECONTROLLERCONFIG(_FILE)?|SDL_JOYSTICK_MFI|SDL_JOYSTICK_IOUSBXINPUT|WINE_LARGE_ADDRESS_AWARE|WINE_CPU_TOPOLOGY|CX_FWD_COMPAT_GL_CTX|Steam[A-Za-z0-9]*|(CX_GRAPHICS|D3DM_|DXMT_|DXVK_|FEX_|MVK_|VKD3D_|STAGING_|MTL_|ROSETTA_)[A-Z0-9_]*|NOTPROTON_FRAMEGEN(_[A-Z]+)?|NOTPROTON_PERF_OVERLAY|NOTPROTON_BENCH|NOTPROTON_FPS_LIMIT(_OFF)?|NOTPROTON_SCALING_FILTER|NOTPROTON_SUSTAINED|NOTPROTON_QUICK_SETTINGS|NOTPROTON_NGX_SIGNER|NOTPROTON_NVAPI_DRIVER|NOTPROTON_DRIVER_VERSION|NOTPROTON_STDOUT_NULL|NOTPROTON_VSYNC|NOTPROTON_HIDE_WINE_EXPORTS|NOTPROTON_ROCKSTAR_DXGI|CX_ACTIVE_GRAPHICS_BACKEND|CX_LIBVULKAN)=.*/\1/p'); do
   eval "value=\$$name"
   # shellcheck disable=SC2154 # eval assigns value on the line above
   set -- --env "$name=$value" "$@"

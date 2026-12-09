@@ -152,6 +152,36 @@ enum FreeEngine {
         ]
     )
 
+    // DXVK 3.2.1 with D3D8/9/10/11 and the MoltenVK 1.4.3 it needs, both from MetalVulkan v9.2
+    // (github.com/metalsharp/MetalVulkan), unmodified, repacked as tar.gz on this fork's
+    // release because macOS's tar has no zstd. The WineCX engines' dxvk backend. The DLLs carry
+    // no builtin marker. compat_run.sh points win32u at moltenvk/libMoltenVK.dylib through
+    // CX_LIBVULKAN on that backend only; without MetalVulkan's metalvulkan.dll, DXVK uses
+    // Wine's Vulkan, so that is the MoltenVK it gets. ddraw (d7vk) is left out.
+    static let dxvkMetalVulkan = BackendRelease(
+        name: "DXVK 3.2.1 (MetalVulkan 9.2)",
+        archive: "dxvk-metalvulkan-v9.2.tar.gz",
+        sha256: "d7fcf754885bc3879a1d13bd5ba6d38f3dc7b151bf16a1bf56bddc6d2901c672",
+        bases: [URL(string: "https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/download/dxvk-metalvulkan-v9.2")!],
+        tree: "dxvk-metalvulkan-v9.2",
+        files: [
+            "x86_64-windows/d3d8.dll": "bd75b10e3b57583cb29b922d74f223046b32a02cc1d087347b379015b8989c28",
+            "x86_64-windows/d3d9.dll": "18a6ad79e2a00dcc097c09620822839e81a2abfa7191dcd8d8832bc0c77ba69f",
+            "x86_64-windows/d3d10core.dll": "9521839dff97618cf242dc99214b700feddb17e0975c997dbadbeb494d92d6c7",
+            "x86_64-windows/d3d11.dll": "f4f9af58073cc0d56f8bf93913d64fe8eeb3d2f369249b58d2ac16fc29039a44",
+            "x86_64-windows/dxgi.dll": "985fdd5697781b19fc89933a7fbc01a0804fea79518a8d0353db1fac2c250741",
+            "i386-windows/d3d8.dll": "2cd1d0249b1d14022e1518ad51f3bc1f7482845c6ebf025c5a471b0bbc280452",
+            "i386-windows/d3d9.dll": "392d8dc7cfc3d0b40946c8bdc13a82423133850a9cdde8c0d49012adbb6288d4",
+            "i386-windows/d3d10core.dll": "097e69b1176ba29b7d6fb512cac29159316c149328c7098a5baa23f8048dc53b",
+            "i386-windows/d3d11.dll": "a417e7318feef8c9fd973edb3fed27c8d1f013d60ca0d0b0ec433c8d1fb2976a",
+            "i386-windows/dxgi.dll": "e77d0082d11067628d5601766787f77a1ddf1d69e6c3629da4b540c51454093f",
+            "moltenvk/libMoltenVK.dylib": "3d6961348f9f73809064b815096bb36347de025beaaade11b88fdcca05f5d4e5",
+            "moltenvk/LICENSE.MoltenVK": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+            "LICENSE.dxvk": "a5cb1a6ded7d2d7e92d550ba28edd21be2d1d4044662b399887351023e30ce64",
+            "LICENSE.dxbc-spirv": "0f8a5e687bea942a30a8e39b9915294fbe44eca866e71307a9b7083ee0e69ad8",
+        ]
+    )
+
     static let macDriverPath = "lib/wine/x86_64-unix/winemac.so"
 
     // Wine keeps its own dxgi, d3d11 and d3d10core in lib/wine. The launcher picks a
@@ -379,7 +409,7 @@ enum FreeEngine {
         image.replaceSubrange((start + 0x40) ..< (start + 0x50), with: dosStub)
     }
 
-    private static func place(_ source: URL, at destination: URL) throws {
+    static func place(_ source: URL, at destination: URL) throws {
         let fm = FileManager.default
         try fm.createDirectory(at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? fm.removeItem(at: destination)
