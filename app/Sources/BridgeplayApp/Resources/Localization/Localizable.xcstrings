@@ -10859,6 +10859,28 @@
         }
       }
     },
+    "Installed: %@. Ready for your games." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installato: %@. Pronto per i tuoi giochi."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установлено: %@. Готово для ваших игр."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安装：%@。可以在游戏中使用了。"
+          }
+        }
+      }
+    },
     "Installing" : {
       "localizations" : {
         "it" : {

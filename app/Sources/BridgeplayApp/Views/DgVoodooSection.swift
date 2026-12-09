@@ -7,6 +7,7 @@ struct DgVoodooSection: View {
     @State private var version = DgVoodoo.installedVersion
     @State private var waiting = false
     @State private var failure: String?
+    @State private var justInstalled = false
     @State private var watcher: Task<Void, Never>?
 
     var body: some View {
@@ -21,13 +22,21 @@ struct DgVoodooSection: View {
         } header: {
             Text(verbatim: "dgVoodoo2")
         }
-        .onAppear { if version == nil { installNow(quiet: true) } }
+        .onAppear {
+            if version == nil {
+                installNow(quiet: true)
+            } else {
+                // Engines set up before dgVoodoo2 was installed get their copy here.
+                Task.detached { DgVoodoo.layOutEverywhere() }
+            }
+        }
         .onDisappear { watcher?.cancel() }
     }
 
     private var value: String {
         if let failure { return failure }
         if waiting { return String(localized: "Waiting for the download in Downloads…") }
+        if let version, justInstalled { return String(localized: "Installed: \(version). Ready for your games.") }
         if let version { return String(localized: "Installed: \(version)") }
         return String(localized: "Not installed")
     }
@@ -35,6 +44,7 @@ struct DgVoodooSection: View {
     private func download() {
         HelpLinks.open(DgVoodoo.releasePage)
         failure = nil
+        justInstalled = false
         waiting = true
         watcher?.cancel()
         // The browser saves the zip, or Safari unpacks it, within a few minutes at most.
@@ -62,8 +72,10 @@ struct DgVoodooSection: View {
             let release = try DgVoodoo.install(from: download)
             version = release.version
             failure = nil
+            justInstalled = !quiet
         } catch {
             if !quiet { failure = error.localizedDescription }
+            justInstalled = false
         }
         waiting = false
         watcher?.cancel()

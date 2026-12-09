@@ -78,9 +78,12 @@ et ne le télécharge pas :
 - `DgVoodoo.install` vérifie chaque fichier contre les empreintes d'une version connue (2.87.6
   aujourd'hui), copie les DLL en minuscules dans `~/Library/Application Support/bridgeplay/dgvoodoo/`,
   écrit le `dgVoodoo.conf` d'origine avec trois changements (sortie Direct3D 11 niveau 11.0, aucun
-  filigrane), puis le pose dans chaque moteur (`lib/notproton-backends/dgvoodoo/`). Un moteur
-  réinstallé le récupère.
-- Par jeu : `BRIDGEPLAY_DGVOODOO=1` dans les options de lancement Steam, ou `DGVOODOO=1` dans le
+  filigrane), puis le pose dans chaque moteur (`lib/notproton-backends/dgvoodoo/`) et dans chaque
+  copie de moteur sous `runners/crossover-*/CrossOver/`, d'où les jeux tournent vraiment (oubli
+  corrigé en 0.7.80). Un moteur réinstallé le récupère, et l'ouverture des Réglages le repose.
+- Par jeu : la case « dgVoodoo2 » sous Graphics dans les réglages Bridgeplay du jeu dans Steam
+  (`dylib/feats/webpatch.c`, test `dylib/tests/panel-behavior/dgvoodoo.js`, cachée sur DXVK),
+  ou `BRIDGEPLAY_DGVOODOO=1` dans les options de lancement Steam, ou `DGVOODOO=1` dans le
   fichier de réglages du jeu. Le script copie `d3d8`, `d3d9`, `ddraw`, `d3dimm` et Glide dans le
   préfixe en natifs, et met le conf dans `AppData\Roaming\dgVoodoo` s'il n'y en a pas déjà un
   modifié par le joueur. Ignoré avec `dxvk`.

@@ -79,7 +79,9 @@ enum DgVoodoo {
 
     // Checks a downloaded zip or folder, keeps a copy in the store and lays it into every engine.
     @discardableResult
-    static func install(from download: URL, engines: URL = SupportPaths.engines) throws -> Release {
+    static func install(
+        from download: URL, engines: URL = SupportPaths.engines, runners: URL = SupportPaths.runners
+    ) throws -> Release {
         let fm = FileManager.default
         var tree = download
         var scratch: URL?
@@ -117,7 +119,7 @@ enum DgVoodoo {
         try? fm.removeItem(at: store)
         try fm.moveItem(at: staging, to: store)
         AppLog.note("dgVoodoo2 \(release.version) installed from \(download.lastPathComponent)")
-        layOutEverywhere(engines: engines)
+        layOutEverywhere(engines: engines, runners: runners)
         return release
     }
 
@@ -157,11 +159,18 @@ enum DgVoodoo {
         }
     }
 
-    static func layOutEverywhere(engines: URL = SupportPaths.engines) {
-        let bundles = (try? FileManager.default.contentsOfDirectory(
+    // Every engine bundle, and every runner clone made from one: games run from the clone.
+    static func layOutEverywhere(engines: URL = SupportPaths.engines, runners: URL = SupportPaths.runners) {
+        let fm = FileManager.default
+        let bundles = (try? fm.contentsOfDirectory(
             at: engines, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles])) ?? []
         for bundle in bundles where bundle.pathExtension == "app" {
             layOut(root: SupportPaths.crossOverRoot(inBundle: bundle))
+        }
+        let clones = (try? fm.contentsOfDirectory(
+            at: runners, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles])) ?? []
+        for clone in clones where clone.lastPathComponent.hasPrefix("crossover-") {
+            layOut(root: clone.appending(path: "CrossOver", directoryHint: .isDirectory))
         }
     }
 }

@@ -27,7 +27,7 @@ What this fork changes:
 - The Setup Assistant installs the free WineCX engine with D3DMetal on Sequoia, as it does on Tahoe, and makes it Steam's default.
 - DXMT moves to the official 0.81 release from 3Shain, built for macOS 15.
 - The DXVK choice on the WineCX engine is now DXVK 3.2.1 (from MetalVulkan), which also runs DirectX 8 and 9 games, with the MoltenVK it needs. Older engines keep DXVK 1.10.3.
-- dgVoodoo2 for old DirectX 8 and 9, DirectDraw and Glide games: Bridgeplay does not include it (its author does not allow that), but Settings has a link to the official download and installs the zip from your Downloads folder by itself. Turn it on per game with `BRIDGEPLAY_DGVOODOO=1` in the game's launch options.
+- dgVoodoo2 for old DirectX 8 and 9, DirectDraw and Glide games: Bridgeplay does not include it (its author does not allow that), but Settings has a link to the official download and installs the zip from your Downloads folder by itself. Turn it on per game with the **dgVoodoo2** checkbox in the game's Bridgeplay graphics settings in Steam, or `BRIDGEPLAY_DGVOODOO=1` in its launch options.
 - Updates come from this repository's releases, signed with its own key, and the in-app game reports and bug reports open on its GitHub.
 - Nothing else. Every other file is the original's, and the fork follows its releases.
 
@@ -60,7 +60,7 @@ The engine itself (WineCX, WineHQ or your CrossOver) is picked in **Properties �
 1. Open Bridgeplay, then the **Bridgeplay** menu › **Settings…** (⌘,).
 2. In the **dgVoodoo2** section, click **Download dgVoodoo2…**. The official release page opens: download the zip (for example `dgVoodoo2_87_6.zip`, not the `dbg` or `dev64` ones).
 3. Leave it in your Downloads folder. Bridgeplay sees it, checks that it is the official release and installs it by itself; the section then shows "Installed". If it does not, click **Install from Downloads**.
-4. Add `BRIDGEPLAY_DGVOODOO=1 %command%` to the game's launch options.
+4. In Steam, open the game's Bridgeplay settings and tick **dgVoodoo2** under **Graphics** (hidden when DXVK is picked), or add `BRIDGEPLAY_DGVOODOO=1 %command%` to the game's launch options.
 
 Tested on macOS 15.8.3: the Setup Assistant installs the engine and links D3DMetal, Steam lists the Windows library, and Age of Empires II: Definitive Edition runs on D3DMetal. A first launch can take a minute before the window shows, while the prefix and shaders are prepared. Game reports on Sequoia are welcome in [Issues](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/issues). The technical details are in [docs/SEQUOIA.md](docs/SEQUOIA.md). Everything this fork changed, and how to build and release it, is in [docs/FORK-JOURNAL.md](docs/FORK-JOURNAL.md) (in French).
 

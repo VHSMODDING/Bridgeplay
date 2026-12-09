@@ -64,7 +64,8 @@ struct DgVoodooTests {
         try fm.createDirectory(at: dir.appending(path: "MS/x86"), withIntermediateDirectories: true)
         try Data("not dgVoodoo".utf8).write(to: dir.appending(path: "MS/x86/D3D9.dll"))
         #expect(throws: DgVoodoo.Failure.self) {
-            try DgVoodoo.install(from: dir, engines: dir.appending(path: "engines"))
+            try DgVoodoo.install(
+                from: dir, engines: dir.appending(path: "engines"), runners: dir.appending(path: "runners"))
         }
     }
 
@@ -79,10 +80,16 @@ struct DgVoodooTests {
         let root = SupportPaths.crossOverRoot(inBundle: engines.appending(path: "Test.app"))
         let backends = root.appending(path: FreeEngine.backendsDirectory)
         try fm.createDirectory(at: backends, withIntermediateDirectories: true)
-        let release = try DgVoodoo.install(from: URL(filePath: path), engines: engines)
+        // A runner clone, where games run from, gets it too.
+        let runners = engines.appending(path: "runners")
+        let cloneBackends = runners.appending(path: "crossover-test/CrossOver/\(FreeEngine.backendsDirectory)")
+        try fm.createDirectory(at: cloneBackends, withIntermediateDirectories: true)
+        let release = try DgVoodoo.install(from: URL(filePath: path), engines: engines, runners: runners)
         for (source, hash) in release.files {
-            let laid = backends.appending(path: "dgvoodoo/\(DgVoodoo.installedName(of: source))")
-            #expect(Digest.sha256IfPresent(laid) == hash, "\(source)")
+            for folder in [backends, cloneBackends] {
+                let laid = folder.appending(path: "dgvoodoo/\(DgVoodoo.installedName(of: source))")
+                #expect(Digest.sha256IfPresent(laid) == hash, "\(source)")
+            }
         }
         let conf = try String(contentsOf: backends.appending(path: "dgvoodoo/dgVoodoo.conf"), encoding: .utf8)
         #expect(conf.contains("= d3d11_fl11_0"))
