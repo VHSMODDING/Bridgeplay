@@ -27,6 +27,7 @@ What this fork changes:
 - The Setup Assistant installs the free WineCX engine with D3DMetal on Sequoia, as it does on Tahoe, and makes it Steam's default.
 - DXMT moves to the official 0.81 release from 3Shain, built for macOS 15.
 - The DXVK choice on the WineCX engine is now DXVK 3.2.1 (from MetalVulkan), which also runs DirectX 8 and 9 games, with the MoltenVK it needs. Older engines keep DXVK 1.10.3.
+- dgVoodoo2 for old DirectX 8 and 9, DirectDraw and Glide games: Bridgeplay does not include it (its author does not allow that), but Settings has a link to the official download and installs the zip from your Downloads folder by itself. Turn it on per game with `BRIDGEPLAY_DGVOODOO=1` in the game's launch options.
 - Updates come from this repository's releases, signed with its own key, and the in-app game reports and bug reports open on its GitHub.
 - Nothing else. Every other file is the original's, and the fork follows its releases.
 
@@ -41,7 +42,7 @@ What this fork changes:
 | Metal 4 and MetalFX frame interpolation | Not used: they exist only on macOS 26. On Sequoia games render through Metal 3, which D3DMetal and DXMT both use, so nothing is lost for running games |
 | CrossOver FEX (ARM64 Wine) | Not available: needs macOS 26.5 |
 
-Tested on macOS 15.8.3: the Setup Assistant installs the engine and links D3DMetal, Steam lists the Windows library, and Age of Empires II: Definitive Edition runs on D3DMetal. A first launch can take a minute before the window shows, while the prefix and shaders are prepared. Game reports on Sequoia are welcome in [Issues](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/issues). The technical details are in [docs/SEQUOIA.md](docs/SEQUOIA.md).
+Tested on macOS 15.8.3: the Setup Assistant installs the engine and links D3DMetal, Steam lists the Windows library, and Age of Empires II: Definitive Edition runs on D3DMetal. A first launch can take a minute before the window shows, while the prefix and shaders are prepared. Game reports on Sequoia are welcome in [Issues](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/issues). The technical details are in [docs/SEQUOIA.md](docs/SEQUOIA.md). Everything this fork changed, and how to build and release it, is in [docs/FORK-JOURNAL.md](docs/FORK-JOURNAL.md) (in French).
 
 The rest of this page is the original Bridgeplay description, adjusted where Sequoia differs. Download Bridgeplay for Sequoia from [Releases](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/latest), not from bridgeplay.dev: that download is the Tahoe build.
 
