@@ -218,25 +218,25 @@ struct FreeEngineTests {
         }
     }
 
-    @Test("DXMT is the pinned master build on Bridgeplay's release, shared by both free engines")
+    @Test("DXMT is the pinned v0.81 release from 3Shain, shared by both free engines")
     func dxmtPins() {
         let dxmt = FreeEngine.current.renderer
-        #expect(dxmt.archive == "dxmt-e94c312.tar.gz")
-        #expect(dxmt.sha256 == "8de0d5b7eb2b96315f6ec8e259c05423ab43212e776196147b30d9f44927f7f0")
-        #expect(dxmt.tree == "e94c312")
+        #expect(dxmt.archive == "dxmt-v0.81.tar.gz")
+        #expect(dxmt.sha256 == "476e59eccd974c3dc74510ea8a9d8d923684414ff1a67c3c76d919cc05eccbe3")
+        #expect(dxmt.tree == "v0.81")
         #expect(dxmt.bases.map(\.absoluteString)
-            == ["https://github.com/raymondchins/Bridgeplay/releases/download/dxmt-e94c312"])
-        // docs/DXMT.md, minus nvapi64, nvngx and the WIP d3d12.
+            == ["https://github.com/3Shain/dxmt/releases/download/v0.81"])
+        // The release tarball minus nvapi64, nvngx and the WIP d3d12.
         #expect(dxmt.files == [
-            "x86_64-unix/winemetal.so": "1d0a1258cbb696e1323d1fde77ebef7fedf5ea32a554bb777a9916321dedc195",
-            "x86_64-windows/d3d10core.dll": "14fef5785b9c83ab1d440d9d8de9d2d875420b9ae468c282737fcd44bb75336b",
-            "x86_64-windows/d3d11.dll": "f2ee8959c19548fb66c5b2a3802ff84967107d2faa3391bafb38c1363ece8a8b",
-            "x86_64-windows/dxgi.dll": "75436305876c11f4b7e8535fc32b0007e157b062dbd1534c1757c310a44bd99e",
-            "x86_64-windows/winemetal.dll": "33dd95086ab29ed03f876c47589b04a1e4a5891c6cbb5af6129309414aa8b0f7",
-            "i386-windows/d3d10core.dll": "7cbefea0f3b766024b85413ec75a2cc32e0431bbcc5f966b0b7515b4d785f3e7",
-            "i386-windows/d3d11.dll": "842b5a3868230e1b3eb829581b362f4ff56c86b318a3ce5b5307fa071485b58d",
-            "i386-windows/dxgi.dll": "51d01ce7f2b9edacaaa3490d838a95bf060ff04db7f42fe746cb62174c484bca",
-            "i386-windows/winemetal.dll": "6ddeb053c5510cffafdabfd27c8a67950f2e37308e6b9f9d1a0c44b9119ac456",
+            "x86_64-unix/winemetal.so": "e45f6c936ac61e241c40b86a49f1ac59706de68bb392b32d5be5b8e1ed585ca0",
+            "x86_64-windows/d3d10core.dll": "b1ae6d474e8dacae443d3d1ce66e8750238dcb2ff941f19876e9904f2ca63664",
+            "x86_64-windows/d3d11.dll": "f7a88e0c970063bc5919966e6831ae24a000242c0e4591a2770a07c69ae72dbe",
+            "x86_64-windows/dxgi.dll": "92ed6ac27f7c8de575aae0f947df63c7b006b8530ea6cec325f31711af5c21a2",
+            "x86_64-windows/winemetal.dll": "41b5e68aaed2b8625e096faefa6e10aa8a9461b31747232be9cfe968442dbb77",
+            "i386-windows/d3d10core.dll": "766898c9b753f1a6954acbb0214b1148f22ec17e4c677864ed1e6067938d39b0",
+            "i386-windows/d3d11.dll": "fe3e53aa41229a83e3d7bbc731d1daf66567f54d9aaa0d010e42f140ece2df39",
+            "i386-windows/dxgi.dll": "d684a8a3f5f42e97a02fa20edf683b2d89cce6a51178cd9b78e127373d1238f6",
+            "i386-windows/winemetal.dll": "de86739f50bf29788bdfc276810369caf3bfe16d0453985d2191500c3e3ebc4a",
         ])
         #expect(!dxmt.files.keys.contains { $0.contains("d3d12") || $0.contains("nv") })
         #expect(Set(dxmt.natives.keys) == Set(dxmt.files.keys.filter { !RendererRelease.isWinemetal($0) }))

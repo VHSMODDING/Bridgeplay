@@ -159,14 +159,10 @@ project's GitHub releases). It carries these unmodified archives, so a Mac can s
 up without downloading them. The app installs the same archives (pinned by sha256
 in app/Sources/BridgeplayApp/Model/FreeEngine.swift) when they are not there.
 
-  DXMT (dxmt-e94c312.tar.gz, built from https://github.com/3Shain/dxmt at
-      e94c312f5c054263acf261cfa109edf13e757587; docs/DXMT.md), Copyright (c)
-      2023-2026 Feifan He for CodeWeavers, LGPL-2.1-or-later. scripts/build-dxmt.sh
-      packs the license texts (COPYING.LIB, LICENSE, LICENSE-0.80-and-earlier.txt)
-      and the Corresponding Source, the exact source tree the build ran from with
-      its submodules, into every DXMT build from here on, alongside the binaries on
-      the same dxmt-<commit> release (see docs/DXMT.md). dxmt-e94c312.tar.gz itself
-      predates that and carries neither; its source is the upstream commit above.
+  DXMT (dxmt-v0.81.tar.gz, the official v0.81 release from
+      https://github.com/3Shain/dxmt/releases/tag/v0.81, unmodified; docs/DXMT.md),
+      Copyright (c) 2023-2026 Feifan He for CodeWeavers, LGPL-2.1-or-later. Its
+      source is the upstream v0.81 tag.
   DXVK-macOS 1.10.3 (dxvk-macOS-async-v1.10.3-20230507-repack-builtin.tar.gz from
       https://github.com/Gcenx/DXVK-macOS/releases/tag/v1.10.3-20230507-repack),
       zlib license.
@@ -224,10 +220,8 @@ scripts/package-wine-patch-sources.sh:
   directories they are built from. Rebuild it (same id and sha256 for the same
   inputs) whenever those pins or patches change, and republish with --publish.
 
-Likewise, every dxmt-<commit> release from here on carries a
-dxmt-<commit>-source.tar.gz beside the binaries (above; docs/DXMT.md). The DXMT
-commit currently pinned, e94c312, predates that and has no self-hosted source archive
-yet; its source is the upstream URL above until the next rebuild adds one.
+DXMT is used as the upstream v0.81 release publishes it; its source is the
+v0.81 tag at https://github.com/3Shain/dxmt/tree/v0.81.
 
 Compatibility data
 ------------------

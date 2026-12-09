@@ -25,9 +25,8 @@ struct FreeEngineRelease: Sendable {
 // OpenGL 4.1, which tops out below feature level 11 and so fails any Unreal or
 // Unity game that needs it, and DXVK pays for a second translation through
 // MoltenVK. DXMT goes to Metal directly, the way D3DMetal does. Both free engines take
-// the same build: DXMT master e94c312 (https://github.com/3Shain/dxmt/tree/e94c312f5c054263acf261cfa109edf13e757587),
-// LGPL-2.1-or-later since ec357fd (v0.80 was the last MIT release), built by
-// scripts/build-dxmt.sh as docs/DXMT.md describes.
+// the same build: the official DXMT v0.81 release (https://github.com/3Shain/dxmt/releases/tag/v0.81),
+// LGPL-2.1-or-later (v0.80 was the last MIT release), downloaded as published; docs/DXMT.md.
 struct RendererRelease: Sendable {
     let name: String
     let archive: String
@@ -123,32 +122,33 @@ enum FreeEngine {
     // Shared by both free engines. Hosted on Bridgeplay's own release, since upstream
     // publishes no build of master; the per-file hashes are in docs/DXMT.md. d3d12.dll
     // (x86_64-windows-d3d12/ in the tarball) is the unfinished backend and is never staged.
+    // DXMT v0.81, the official release tarball from 3Shain/dxmt (docs/DXMT.md).
     static let dxmt = RendererRelease(
-        name: "DXMT e94c312",
-        archive: "dxmt-e94c312.tar.gz",
-        sha256: "8de0d5b7eb2b96315f6ec8e259c05423ab43212e776196147b30d9f44927f7f0",
-        bases: [URL(string: "https://github.com/raymondchins/Bridgeplay/releases/download/dxmt-e94c312")!],
-        tree: "e94c312",
+        name: "DXMT 0.81",
+        archive: "dxmt-v0.81.tar.gz",
+        sha256: "476e59eccd974c3dc74510ea8a9d8d923684414ff1a67c3c76d919cc05eccbe3",
+        bases: [URL(string: "https://github.com/3Shain/dxmt/releases/download/v0.81")!],
+        tree: "v0.81",
         // nvapi64 and nvngx are left out: they only serve DLSS to MetalFX, and an
         // nvapi that answers makes some games take NVIDIA-only paths.
         files: [
-            "x86_64-unix/winemetal.so": "1d0a1258cbb696e1323d1fde77ebef7fedf5ea32a554bb777a9916321dedc195",
-            "x86_64-windows/d3d10core.dll": "14fef5785b9c83ab1d440d9d8de9d2d875420b9ae468c282737fcd44bb75336b",
-            "x86_64-windows/d3d11.dll": "f2ee8959c19548fb66c5b2a3802ff84967107d2faa3391bafb38c1363ece8a8b",
-            "x86_64-windows/dxgi.dll": "75436305876c11f4b7e8535fc32b0007e157b062dbd1534c1757c310a44bd99e",
-            "x86_64-windows/winemetal.dll": "33dd95086ab29ed03f876c47589b04a1e4a5891c6cbb5af6129309414aa8b0f7",
-            "i386-windows/d3d10core.dll": "7cbefea0f3b766024b85413ec75a2cc32e0431bbcc5f966b0b7515b4d785f3e7",
-            "i386-windows/d3d11.dll": "842b5a3868230e1b3eb829581b362f4ff56c86b318a3ce5b5307fa071485b58d",
-            "i386-windows/dxgi.dll": "51d01ce7f2b9edacaaa3490d838a95bf060ff04db7f42fe746cb62174c484bca",
-            "i386-windows/winemetal.dll": "6ddeb053c5510cffafdabfd27c8a67950f2e37308e6b9f9d1a0c44b9119ac456",
+            "x86_64-unix/winemetal.so": "e45f6c936ac61e241c40b86a49f1ac59706de68bb392b32d5be5b8e1ed585ca0",
+            "x86_64-windows/d3d10core.dll": "b1ae6d474e8dacae443d3d1ce66e8750238dcb2ff941f19876e9904f2ca63664",
+            "x86_64-windows/d3d11.dll": "f7a88e0c970063bc5919966e6831ae24a000242c0e4591a2770a07c69ae72dbe",
+            "x86_64-windows/dxgi.dll": "92ed6ac27f7c8de575aae0f947df63c7b006b8530ea6cec325f31711af5c21a2",
+            "x86_64-windows/winemetal.dll": "41b5e68aaed2b8625e096faefa6e10aa8a9461b31747232be9cfe968442dbb77",
+            "i386-windows/d3d10core.dll": "766898c9b753f1a6954acbb0214b1148f22ec17e4c677864ed1e6067938d39b0",
+            "i386-windows/d3d11.dll": "fe3e53aa41229a83e3d7bbc731d1daf66567f54d9aaa0d010e42f140ece2df39",
+            "i386-windows/dxgi.dll": "d684a8a3f5f42e97a02fa20edf683b2d89cce6a51178cd9b78e127373d1238f6",
+            "i386-windows/winemetal.dll": "de86739f50bf29788bdfc276810369caf3bfe16d0453985d2191500c3e3ebc4a",
         ],
         natives: [
-            "x86_64-windows/d3d10core.dll": "aeb43e1ca7d9f221b9f0070c8654fa3579fd767006272cf675a9113e27bc6e72",
-            "x86_64-windows/d3d11.dll": "c1c8c4779686990bf343162a8804dd2d1564b2a893e64e5ddcc7db5e76ce409e",
-            "x86_64-windows/dxgi.dll": "1bb4939ff43e676eac8b3f3cb0583985ab8f7b1a8e11760d14931da3fc44223b",
-            "i386-windows/d3d10core.dll": "e851c39641f66d64a3e4460e7046900cd234b11f44d793826d2f094e9d2166d9",
-            "i386-windows/d3d11.dll": "a654ea3851ccc128a1f33d978462872e22fa6430ea85eff6ba9549de95788652",
-            "i386-windows/dxgi.dll": "91f38df103412235793f84efe06b87f6f6fc3a4791d4f8d9f8cc2e16bc137d53",
+            "x86_64-windows/d3d10core.dll": "0dd47c391e2cac1b63583289aa1bddf0331b556c0aabcc82de8c703cc38f865b",
+            "x86_64-windows/d3d11.dll": "9ebeadde088faab46ec2f8d50e881a306b139e3b576febabd0d567268523db6f",
+            "x86_64-windows/dxgi.dll": "737ef957561c3d233f1e6c35d908c434dbdf5621fc6a1134b8299cca37d9c122",
+            "i386-windows/d3d10core.dll": "14dde64ac7dbe208a793e34496eded24dbb13cb61b66cdff821a827f64899164",
+            "i386-windows/d3d11.dll": "e81197ee0b5d685f1e81d7f129a75f9b66a9db887ac2d420cc7ad4e2013d7200",
+            "i386-windows/dxgi.dll": "4971bd649d7a8a0ec67d8023e444e35a4fb72b64e5ca1bdb10ff0e284164d03a",
         ]
     )
 
