@@ -41,8 +41,11 @@ The app itself was then run on the same Mac: the Setup Assistant downloaded and 
 WineCX 11.17, linked D3DMetal 4.0b3 into it and made it Steam's default, and Steam started
 with Bridgeplay's hooks and listed the Windows library.
 
-Not tested yet: a game through Steam, D3DMetal rendering a D3D12 game, msync under load,
-and the opt-in WineCX 11.23 release.
+Age of Empires II: Definitive Edition (D3D11) then ran from Steam on WineCX 11.17 with
+D3DMetal 4.0b3: first window 23 s and first frame 44 s after the game started. The first
+launch of a new prefix takes longer; a launch stopped before that looks like a hang.
+
+Not tested yet: a D3D12 game, msync under load, and the opt-in WineCX 11.23 release.
 
 `FreeEngineWinecx.isSupported` is now `true`. Set it back to the macOS 26 check to fall back
 to the WineHQ engine on Sequoia: Setup then installs WineHQ instead, Status doesn't offer

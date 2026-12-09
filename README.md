@@ -19,26 +19,27 @@
 
 [Bridgeplay](https://github.com/raymondchins/Bridgeplay) by Raymond Chin needs macOS 26 Tahoe. **Bridgeplay for Sequoia** is the same app, kept in step with the original, that installs and runs on **macOS 15 Sequoia**.
 
-Most of Bridgeplay never needed macOS 26: the app, its Steam library and its tools were already built for macOS 15, and the features that do need Tahoe were already switched off on older systems. What held it back were version checks and the belief that the free WineCX engine could not start on Sequoia. It can: the engine downloads, sets up and runs on macOS 15.8.3 exactly as published, and Apple's D3DMetal from Game Porting Toolkit 4.0 beta 3 loads with it.
+Most of Bridgeplay never needed macOS 26: the app, its Steam library and its tools were already built for macOS 15, and the features that do need Tahoe were already switched off on older systems. What held it back were version checks and the belief that the free WineCX engine could not start on Sequoia. It can: the engine downloads, sets up and runs on macOS 15.8.3 exactly as published, and Apple's D3DMetal from Game Porting Toolkit 4.0 beta 3 runs games with it.
 
 What this fork changes:
 
 - The minimum system is macOS 15.0 everywhere: the app, the Setup Assistant, the build checks and the installer scripts.
 - The Setup Assistant installs the free WineCX engine with D3DMetal on Sequoia, as it does on Tahoe, and makes it Steam's default.
+- Updates come from this repository's releases, signed with its own key, and the in-app game reports and bug reports open on its GitHub.
 - Nothing else. Every other file is the original's, and the fork follows its releases.
 
 | On macOS 15 Sequoia | |
 |---|---|
-| WineCX engine with D3DMetal (DirectX 11 and 12) | Works |
+| WineCX engine with D3DMetal (DirectX 11 and 12) | Works, with Game Porting Toolkit 4.0 beta 3 as the Setup Assistant downloads it |
 | WineHQ engine with DXMT and DXVK | Works |
 | Your own CrossOver, through its Rosetta tools | Works if your CrossOver version runs on Sequoia |
 | Built-in frame generation (optical flow) | Works |
 | MetalFX frame interpolation, Metal 4 | Not available: these are macOS 26 features |
 | CrossOver FEX (ARM64 Wine) | Not available: needs macOS 26.5 |
 
-Tested so far: the engine installs, a Wine prefix boots, windows open and Steam lists the Windows library. Game reports on Sequoia are welcome in [Issues](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/issues). The technical details are in [docs/SEQUOIA.md](docs/SEQUOIA.md).
+Tested on macOS 15.8.3: the Setup Assistant installs the engine and links D3DMetal, Steam lists the Windows library, and Age of Empires II: Definitive Edition runs on D3DMetal. A first launch can take a minute before the window shows, while the prefix and shaders are prepared. Game reports on Sequoia are welcome in [Issues](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/issues). The technical details are in [docs/SEQUOIA.md](docs/SEQUOIA.md).
 
-The rest of this page is the original Bridgeplay description. Where it says to download from bridgeplay.dev, see [Install](#install) below instead: that download is the Tahoe build.
+The rest of this page is the original Bridgeplay description, adjusted where Sequoia differs. Download Bridgeplay for Sequoia from [Releases](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/latest), not from bridgeplay.dev: that download is the Tahoe build.
 
 > **Bridgeplay is a fork of [NotProton](https://github.com/NotProtonNot/NotProton)** by NotProtonNot. Games run on CodeWeavers' open-source Wine, the engine behind [CrossOver](https://www.codeweavers.com/crossover), and Apple's Game Porting Toolkit. I'm not affiliated with either. If CrossOver works for you, buy it: that money is a big part of what keeps Wine on the Mac moving. Bridgeplay is a hobby project I maintain part-time, so support is best-effort. Full list in [Credits](#credits) and [Support Wine](#support-wine).
 
@@ -87,18 +88,18 @@ Also running on the same setup: Mortal Kombat 1, The Last of Us Part I, Death St
 
 Every game tested so far, and the Mac it ran on, is at [bridgeplay.dev/compatibility](https://bridgeplay.dev/compatibility). It combines results a maintainer checked ([`compat/`](compat/)), one-tap reports from players, and CrossOver ratings from AppleGamingWiki for games nobody has tried with Bridgeplay yet.
 
-To add yours: after you play, Bridgeplay asks once per game *How did it run?* One tap posts the result, with your Mac and the game's log, to [Compatibility reports](https://github.com/raymondchins/Bridgeplay/discussions/categories/compatibility-reports). No GitHub account needed, and the log is stripped of your user, computer and Steam account details. **Report Your Games…** in the Prefix menu covers everything you've already played, and [bridgeplay.dev/privacy](https://bridgeplay.dev/privacy) lists what a report contains. Without the app, use the [Game report form](https://github.com/raymondchins/Bridgeplay/issues/new?template=game-report.yml).
+To add yours from Bridgeplay for Sequoia: after you play, the app asks once per game *How did it run?* Your answer opens a game report on [this fork's Issues](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/issues), filled in with your Mac and the end of the game's log, with your user, computer and Steam account details removed. You check it and post it with your GitHub account. **Report Your Games…** in the Prefix menu covers games you already played. Without the app, use the [Game report form](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/issues/new?template=game-report.yml).
 
 ## Install
 
-1. **Build Bridgeplay for Sequoia** from this repository: run `scripts/build-local.sh` at its root (requirements in [docs/BUILD-LOCAL.md](docs/BUILD-LOCAL.md)). The app comes out in `build/Bridgeplay.app`. The `Bridgeplay.dmg` on bridgeplay.dev is the original build and does not open on Sequoia.
-2. **Move Bridgeplay into Applications** and open it. It needs an admin account.
+1. **Download `Bridgeplay-for-Sequoia.dmg`** from [Releases](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/releases/latest). The `Bridgeplay.dmg` on bridgeplay.dev is the original build and does not open on Sequoia. To build it yourself instead, run `scripts/build-local.sh` ([docs/BUILD-LOCAL.md](docs/BUILD-LOCAL.md)).
+2. **Drag Bridgeplay into Applications** and open it. This fork is not notarized by Apple: the first time, right-click Bridgeplay in Applications and choose **Open**, or run `xattr -dr com.apple.quarantine /Applications/Bridgeplay.app` in Terminal. It needs an admin account.
 3. **Follow the Setup Assistant**: Rosetta, Apple's graphics (Download fetches them, and Steam from Valve if it's missing), Steam sign-in, App Management and a couple of other standard macOS prompts. Every download is verified: Bridgeplay's signature or pinned hashes for its own files and the engine, Apple's signature for the toolkit's files, Valve's for Steam. Setup modifies your Steam app; see [What Bridgeplay changes in Steam](#what-bridgeplay-changes-in-steam).
 4. **Press Play** on any Windows game in Steam. The first time you use a controller, allow Steam's Input Monitoring request.
 
 Each game's Bridgeplay settings (graphics backend, performance overlay, frame rate limit, scaling filter, DLSS, frame generation, controllers) are in Steam: right-click the game, **Properties… › Bridgeplay**.
 
-Updates install themselves: Bridgeplay, its patch in Steam and the engine. **Refresh** on the Status page checks on demand. On Sequoia, app updates from the original project are not offered, since they require macOS 26: update by building this repository again. The engine and the Steam patch still update themselves.
+Updates install themselves: Bridgeplay for Sequoia from this repository's releases, its patch in Steam and the engine. **Refresh** on the Status page checks on demand.
 
 The Setup Assistant's graphics download carries Apple's Game Porting Toolkit redistributables, unmodified, under Apple's own license; [docs/GPTK-LICENSE.md](docs/GPTK-LICENSE.md) records how Bridgeplay handles it. You can use your own copy from Apple instead. Bridgeplay is free and non-commercial.
 
