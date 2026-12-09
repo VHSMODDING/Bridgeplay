@@ -25,16 +25,18 @@ What this fork changes:
 
 - The minimum system is macOS 15.0 everywhere: the app, the Setup Assistant, the build checks and the installer scripts.
 - The Setup Assistant installs the free WineCX engine with D3DMetal on Sequoia, as it does on Tahoe, and makes it Steam's default.
+- DXMT moves to the official 0.81 release from 3Shain, built for macOS 15.
 - Updates come from this repository's releases, signed with its own key, and the in-app game reports and bug reports open on its GitHub.
 - Nothing else. Every other file is the original's, and the fork follows its releases.
 
 | On macOS 15 Sequoia | |
 |---|---|
 | WineCX engine with D3DMetal (DirectX 11 and 12) | Works, with Game Porting Toolkit 4.0 beta 3 as the Setup Assistant downloads it |
+| WineCX engine with DXMT 0.81 (DirectX 10 and 11) | Works, per game, for games that prefer it over D3DMetal |
 | WineHQ engine with DXMT and DXVK | Works |
 | Your own CrossOver, through its Rosetta tools | Works if your CrossOver version runs on Sequoia |
 | Built-in frame generation (optical flow) | Works |
-| MetalFX frame interpolation, Metal 4 | Not available: these are macOS 26 features |
+| Metal 4 and MetalFX frame interpolation | Not used: they exist only on macOS 26. On Sequoia games render through Metal 3, which D3DMetal and DXMT both use, so nothing is lost for running games |
 | CrossOver FEX (ARM64 Wine) | Not available: needs macOS 26.5 |
 
 Tested on macOS 15.8.3: the Setup Assistant installs the engine and links D3DMetal, Steam lists the Windows library, and Age of Empires II: Definitive Edition runs on D3DMetal. A first launch can take a minute before the window shows, while the prefix and shaders are prepared. Game reports on Sequoia are welcome in [Issues](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/issues). The technical details are in [docs/SEQUOIA.md](docs/SEQUOIA.md).
@@ -116,7 +118,7 @@ The Setup Assistant's graphics download carries Apple's Game Porting Toolkit red
 | | |
 |---|---|
 | Mac | Apple Silicon, M1 or later. Intel Macs are not supported. |
-| macOS | 15 Sequoia or later. On Sequoia, MetalFX frame interpolation, Metal 4 and CrossOver FEX are missing, see [docs/SEQUOIA.md](docs/SEQUOIA.md) |
+| macOS | 15 Sequoia or later. Sequoia has no Metal 4, so MetalFX frame interpolation and CrossOver FEX are missing; games still run on Metal 3, see [docs/SEQUOIA.md](docs/SEQUOIA.md) |
 | Steam | A Steam account. Windows games install from Steam as usual. |
 | Download | About 630 MB: a 22 MB disk image, then about 610 MB that the Setup Assistant fetches: the WineCX engine (461 MB), Valve's Steam files (101 MB) and Apple's graphics with DXMT and DXVK (47 MB). Installing Rosetta 2 and Steam, and signing in to Steam, need internet. |
 
@@ -129,7 +131,7 @@ The [guides on bridgeplay.dev](https://bridgeplay.dev/guides) cover installing B
 Bridgeplay runs inside the native macOS Steam client and registers itself as a Steam Play compatibility tool. Under the hood:
 
 - **Engine:** dappermint's prebuilt runtime ([winecx-gptk](https://github.com/dappermint/winecx-gptk)) of CodeWeavers' open-source WineCX 11.17 ([dappermint/winecx](https://github.com/dappermint/winecx)) with MSync, running under Rosetta 2. Bridgeplay does not include CrossOver. If you own CrossOver, Bridgeplay can run games on your copy instead.
-- **Graphics:** Apple's Game Porting Toolkit 4.0 beta 3 (D3DMetal). It is not stored in this repository; the Setup Assistant downloads its redistributables, which stay under Apple's own license (see Install). DXMT and DXVK are available for games that prefer them.
+- **Graphics:** Apple's Game Porting Toolkit 4.0 beta 3 (D3DMetal). It is not stored in this repository; the Setup Assistant downloads its redistributables, which stay under Apple's own license (see Install). DXMT 0.81 and DXVK are available for games that prefer them, chosen per game in Steam.
 - **Extras:** NVAPI/NGX routing for DLSS on Apple's MetalFX, in-process frame generation on `CAMetalLayer`, per-game Game Mode, Retina back buffers and a controller layer for HID pads.
 
 <p align="center">

@@ -22,7 +22,7 @@ a few prebuilt Wine files.
 | WineHQ 11.15 (DXMT, DXVK) | Yes | Gcenx's build and DXMT target older macOS |
 | CrossOver (Rosetta tools) | Yes, if your CrossOver version runs on Sequoia | Uses the CrossOver install on the Mac |
 | CrossOver FEX (ARM64 Wine) | No, hidden | Needs macOS 26.5 |
-| MetalFX frame interpolation, Metal 4 | No | macOS 26 APIs; the built-in optical flow still works |
+| MetalFX frame interpolation, Metal 4 | No | macOS 26 APIs; games render through Metal 3 and the built-in optical flow still works |
 
 ### WineCX on Sequoia
 
