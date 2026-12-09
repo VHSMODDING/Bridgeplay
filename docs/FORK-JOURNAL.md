@@ -85,8 +85,8 @@ et ne le télécharge pas :
   Steam, à côté de D3DMetal, DXMT, DXVK et WineD3D, pour pouvoir tout essayer au même endroit
   (`dylib/feats/webpatch.c`, test `dylib/tests/panel-behavior/dgvoodoo.js`). Elle écrit
   `BRIDGEPLAY_DGVOODOO=1` avec D3DMetal (DXMT sous FEX) ; choisir une autre entrée l'enlève.
-  ou `BRIDGEPLAY_DGVOODOO=1` dans les options de lancement Steam, ou `DGVOODOO=1` dans le
-  fichier de réglages du jeu. Le script copie `d3d8`, `d3d9`, `ddraw`, `d3dimm` et Glide dans le
+  Marche aussi avec `BRIDGEPLAY_DGVOODOO=1` dans les options de lancement Steam, ou `DGVOODOO=1`
+  dans le fichier de réglages du jeu. Le script copie `d3d8`, `d3d9`, `ddraw`, `d3dimm` et Glide dans le
   préfixe en natifs, et met le conf dans `AppData\Roaming\dgVoodoo` s'il n'y en a pas déjà un
   modifié par le joueur. Ignoré avec `dxvk`.
 - Nouvelle version de dgVoodoo2 : ajouter une entrée à `DgVoodoo.known` avec les empreintes de ses
@@ -95,9 +95,14 @@ et ne le télécharge pas :
 ### Choisir le moteur par jeu dans Steam
 
 - Moteur (WineCX, WineHQ, CrossOver) : Propriétés du jeu › Compatibilité.
-- Rendu : menu graphique de Bridgeplay dans les propriétés du jeu, `BRIDGEPLAY_BACKEND=dxmt` (ou
-  `dxvk`, `d3dmetal`, `wined3d`) dans les options de lancement, ou `BACKEND=` dans
+- Rendu : liste Graphics des réglages Bridgeplay du jeu (Propriétés › Bridgeplay) : Automatic,
+  D3DMetal, DXMT, DXVK, WineD3D, dgVoodoo2. Ou `BRIDGEPLAY_BACKEND=dxmt` (ou `dxvk`, `d3dmetal`,
+  `wined3d`) dans les options de lancement, ou `BACKEND=` dans
   `~/Library/Application Support/bridgeplay/gamefixes/<appid>.conf`. Voir [GAMEFIXES.md](GAMEFIXES.md).
+- Ce menu vient de `notproton.dylib`, chargé dans Steam. Après une mise à jour de Bridgeplay qui
+  le change, il faut **quitter Steam** (⌘Q) : l'app remplace la dylib seulement Steam fermé
+  (« Steam patch is outdated; waiting for Steam and games to close » dans `app.log`), puis
+  relancer Steam.
 
 ## 2. Construire sur ce Mac
 
@@ -130,6 +135,12 @@ make -j8 all && make app-payload && make app   # ensuite : dylib, charge utile, 
   même façon sur l'amont (environnement de cette machine), sans lien avec le fork.
 - **Script de lancement :** `make runcheck scriptcheck gamefixescheck envcheck envpasscheck
   settingscheck`.
+- **Menu Steam :** `make panel-behavior` (il faut Node, `brew install node`).
+- `make l10ncheck` demande un build xcodebuild que cette machine ne fait pas : vérifier les quatre
+  langues (en, it, ru, zh-Hans) de chaque nouvelle chaîne à la main.
+- **gh :** `brew install gh` (compte VHSMODDING déjà connecté, jeton dans le trousseau), donc
+  `GH=/opt/homebrew/bin/gh`. Pousser avec
+  `git -c credential.helper= -c "credential.helper=!$GH auth git-credential" push origin main`.
 
 ## 3. Publier une version
 
@@ -142,6 +153,9 @@ make -j8 all && make app-payload && make app   # ensuite : dylib, charge utile, 
    « latest » avec les trois fichiers.
 4. Les apps déjà installées voient la mise à jour sous 24 h, ou tout de suite avec « Rechercher les
    mises à jour ».
+
+Versions publiées : 0.7.77 (build 94), 0.7.78 (95, DXVK 3.2.1), 0.7.79 (96, dgVoodoo2), 0.7.80 (97,
+dgVoodoo2 posé dans les copies de moteur), 0.7.81 (98, dgVoodoo2 dans la liste Graphics).
 
 Composants hébergés à part (pas « latest ») : `dxvk-metalvulkan-v9.2`. Un nouveau composant se publie
 avec `gh release create <tag> --latest=false`, puis on épingle son sha256 dans le code.

@@ -44,7 +44,11 @@ What this fork changes:
 
 ### Choosing the graphics per game
 
-Each game can use its own graphics layer. In Steam, right-click the game, choose **Properties**, then type one of these in **Launch Options** (keep `%command%` at the end):
+Each game can use its own graphics layer. In Steam, right-click the game, choose **Properties** › **Bridgeplay**, and pick one in the **Graphics** list: Automatic, D3DMetal, DXMT, DXVK, WineD3D or dgVoodoo2. They are all in that one list, so you can try each one until the game runs well.
+
+After a Bridgeplay update that changes this menu, quit Steam completely (⌘Q) and open Bridgeplay once: it updates its part of Steam only while Steam is closed.
+
+The same choices also work as **Launch Options** (keep `%command%` at the end):
 
 | Launch option | What it does |
 |---|---|
