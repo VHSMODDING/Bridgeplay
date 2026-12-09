@@ -179,7 +179,9 @@ struct RootView: View {
         VStack(alignment: .leading, spacing: 6) {
             // One credit per line, each short enough not to wrap in the sidebar
             VStack(alignment: .leading, spacing: 2) {
-                Text("Fork of [NotProton](https://github.com/NotProtonNot/NotProton)")
+                Text("[Bridgeplay for Sequoia](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia)")
+                Text("Fork of [Bridgeplay](https://github.com/raymondchins/Bridgeplay)")
+                Text("itself a fork of [NotProton](https://github.com/NotProtonNot/NotProton)")
                 Text("Wine by [CodeWeavers](https://www.codeweavers.com)")
                 Text("Game Porting Toolkit by Apple")
             }

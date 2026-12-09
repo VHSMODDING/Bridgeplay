@@ -27,6 +27,7 @@ struct SettingsView: View {
                 Text(verbatim: "Bridgeplay")
             }
             BetaUpdatesSection()
+            DgVoodooSection()
             if PlayReports.shared.canAutoShare {
                 Section("Privacy") {
                     StatusRow(

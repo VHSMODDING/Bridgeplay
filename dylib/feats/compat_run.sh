@@ -576,6 +576,7 @@ gamefix_dlss_fg=""
 gamefix_args=""
 gamefix_rockstar_shim=""
 gamefix_hwgl_shim=""
+gamefix_dgvoodoo=""
 gamefix_hwgl_dir=""
 gamefix_int2e_shim=""
 gamefix_anticheat=""
@@ -611,7 +612,7 @@ gamefix_reason() {
   case "$1" in
     BACKEND)
       case "$2" in dxmt|dxvk|wined3d|d3dmetal) ;; *) echo "not dxmt, dxvk, wined3d or d3dmetal" ;; esac ;;
-    MSYNC|RETINA|NVAPI|DLSS_FG|STDOUT_NULL|VSYNC|GAME_MODE|HIDE_WINE_EXPORTS|FRAMEGEN_UI|FRAMEGEN_FALLBACK|STEAMDECK|ROCKSTAR_SHIM|HWGL_SHIM|FPS_LIMIT_OFF|SUSTAINED|INT2E_SHIM)
+    MSYNC|RETINA|NVAPI|DLSS_FG|STDOUT_NULL|VSYNC|GAME_MODE|HIDE_WINE_EXPORTS|FRAMEGEN_UI|FRAMEGEN_FALLBACK|STEAMDECK|ROCKSTAR_SHIM|HWGL_SHIM|FPS_LIMIT_OFF|SUSTAINED|INT2E_SHIM|DGVOODOO)
       case "$2" in 0|1) ;; *) echo "not 0 or 1" ;; esac ;;
     FRAMEGEN)
       # 1 is the 2x of the first release.
@@ -743,6 +744,8 @@ load_gamefixes() {
       HWGL_SHIM) gamefix_hwgl_shim=$value; gamefix_log "HWGL_SHIM=$value from the $from conf" ;;
       HWGL_SHIM_DIR) gamefix_hwgl_dir=$value; gamefix_log "HWGL_SHIM_DIR=$value from the $from conf" ;;
       INT2E_SHIM) gamefix_int2e_shim=$value; gamefix_log "INT2E_SHIM=$value from the $from conf" ;;
+      # Read by activate_backend, never exported.
+      DGVOODOO) gamefix_dgvoodoo=$value; gamefix_log "DGVOODOO=$value from the $from conf" ;;
       # Read by kernel_anticheat_notice, never exported.
       ANTICHEAT) gamefix_anticheat=$value; gamefix_log "ANTICHEAT=$value from the $from conf" ;;
       # Read by launcher_skip, which the launch options can override.
@@ -773,6 +776,11 @@ load_gamefixes() {
     '') ;;
     0|1) gamefix_nvapi=$NOTPROTON_NVAPI; gamefix_log "NVAPI=$NOTPROTON_NVAPI from the launch options" ;;
     *) gamefix_log "BRIDGEPLAY_NVAPI in the launch options ignored: not 0 or 1" ;;
+  esac
+  case "${NOTPROTON_DGVOODOO-}" in
+    '') ;;
+    0|1) gamefix_dgvoodoo=$NOTPROTON_DGVOODOO; gamefix_log "DGVOODOO=$NOTPROTON_DGVOODOO from the launch options" ;;
+    *) gamefix_log "BRIDGEPLAY_DGVOODOO in the launch options ignored: not 0 or 1" ;;
   esac
 }
 
@@ -1656,6 +1664,7 @@ stage_prefix_folder() (
   case "$backend" in
     dxmt|dxvk) ships=$(backend_dlls "$backend_root/$backend/$1" | tr '\n' ' ') ;;
   esac
+  [ -z "$dgvoodoo_dlls" ] || ships="$ships $(backend_dlls "$backend_root/dgvoodoo/$1" | tr '\n' ' ')"
   [ "$1" != x86_64-windows ] || ships="$ships $d3d12_stub"
   for name in $managed; do
     if [ "$1:$name" = x86_64-windows:dxgi ]; then
@@ -1679,6 +1688,7 @@ stage_prefix_folder() (
     case " $ships " in
       *" $name "*)
         src="$backend_root/$backend/$1/$name.dll"
+        [ -f "$src" ] || src="$backend_root/dgvoodoo/$1/$name.dll"
         [ -f "$src" ] || src="$backend_root/d3d12-stub/$1/$name.dll"
         if ! swap_put "$src" "$name.dll"; then
           graphics_log "could not stage ${src#"$backend_root/"} into the prefix"
@@ -1741,6 +1751,22 @@ activate_backend() {
     dxmt|dxvk) shipped=$({ backend_dlls "$backend_root/$backend/x86_64-windows"
       backend_dlls "$backend_root/$backend/i386-windows"; } | sort -u | tr '\n' ' ') ;;
   esac
+  # DGVOODOO=1: the user's own dgVoodoo2 (dgvoodoo/, which the app lays out from the official
+  # zip) goes in beside the backend: D3D8/9, DirectDraw and Glide on its Direct3D 11, which the
+  # backend then runs. Not with dxvk, whose own d3d8 and d3d9 do that job.
+  dgvoodoo_dlls=""
+  if [ "$gamefix_dgvoodoo" = 1 ]; then
+    if [ "$backend" = dxvk ]; then
+      graphics_log "DGVOODOO=1 ignored: dxvk runs D3D8 and D3D9 itself"
+    elif [ -z "$(backend_dlls "$backend_root/dgvoodoo/i386-windows")" ]; then
+      graphics_log "DGVOODOO=1 ignored: dgVoodoo2 is not installed (Bridgeplay Settings, dgVoodoo2)"
+    else
+      dgvoodoo_dlls=$({ backend_dlls "$backend_root/dgvoodoo/x86_64-windows"
+        backend_dlls "$backend_root/dgvoodoo/i386-windows"; } | sort -u | tr '\n' ' ')
+      shipped="$shipped $dgvoodoo_dlls"
+      graphics_log "dgVoodoo2 $(sed -n 1p "$backend_root/dgvoodoo/VERSION" 2>/dev/null): $dgvoodoo_dlls"
+    fi
+  fi
   # The stub ships with dxmt here, 64-bit only: a 32-bit game keeps the builtin.
   d3d12_stub=""
   if dxmt_without_d3d12; then
@@ -2077,6 +2103,37 @@ rockstar_shim_folders() {
     [ "$busy" = 0 ] || exit 3
     exit 0
   )
+}
+
+# dgVoodoo2 reads dgVoodoo.conf from the game's folder, else from AppData\Roaming\dgVoodoo.
+# The app's copy (Direct3D 11 output, no watermark) goes to each prefix user's AppData when
+# there is none, or when the one there is a copy an earlier launch put (dgVoodoo.conf.bridgeplay
+# beside it holds its sha256). A conf the player edited stays.
+stage_dgvoodoo_conf() {
+  [ -n "$dgvoodoo_dlls" ] && [ -n "$stage_pfx" ] || return 0
+  conf="$backend_root/dgvoodoo/dgVoodoo.conf"
+  [ -f "$conf" ] || return 0
+  want=$(swap_sha "$conf") || return 0
+  for roaming in "$stage_pfx"/drive_c/users/*/AppData/Roaming; do
+    case "$roaming" in */users/Public/*) continue ;; esac
+    [ -d "$roaming" ] && [ ! -L "$roaming" ] || continue
+    dir="$roaming/dgVoodoo"
+    [ ! -L "$dir" ] || continue
+    [ -d "$dir" ] || mkdir "$dir" 2>/dev/null || continue
+    target="$dir/dgVoodoo.conf"
+    [ ! -L "$target" ] && [ ! -L "$target.bridgeplay" ] || continue
+    if [ -f "$target" ]; then
+      have=$(swap_sha "$target") || continue
+      [ "$have" != "$want" ] || continue
+      [ "$have" = "$(sed -n 1p "$target.bridgeplay" 2>/dev/null)" ] || continue
+    fi
+    if cp -f "$conf" "$target.new.$$" 2>> "$log" && mv -f "$target.new.$$" "$target" 2>> "$log"; then
+      printf '%s\n' "$want" > "$target.bridgeplay" 2>/dev/null || true
+      graphics_log "dgVoodoo2: staged its conf as ${target#"$stage_pfx/"}"
+    else
+      rm -f "$target.new.$$" 2>/dev/null || true
+    fi
+  done
 }
 
 # DXVK 3.2 (FreeEngine.dxvkMetalVulkan) ships the MoltenVK it needs in dxvk/moltenvk/. WineCX's
@@ -5593,6 +5650,7 @@ fi
 mark "graphics backend"
 select_backend "$1"
 activate_backend || true
+stage_dgvoodoo_conf || true
 use_backend_moltenvk || true
 record_backend || true
 stage_rockstar_shim || true

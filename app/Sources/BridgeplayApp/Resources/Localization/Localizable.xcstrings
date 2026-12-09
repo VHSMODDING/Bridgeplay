@@ -4403,6 +4403,28 @@
         }
       }
     },
+    "Bridgeplay could not unpack dgVoodoo2: %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridgeplay non è riuscito a estrarre dgVoodoo2: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridgeplay не удалось распаковать dgVoodoo2: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridgeplay 无法解压 dgVoodoo2：%@"
+          }
+        }
+      }
+    },
     "Bridgeplay couldn't do this on its own." : {
       "localizations" : {
         "it" : {
@@ -7875,6 +7897,28 @@
         }
       }
     },
+    "Download dgVoodoo2…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scarica dgVoodoo2…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скачать dgVoodoo2…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下载 dgVoodoo2…"
+          }
+        }
+      }
+    },
     "Download it from Apple" : {
       "localizations" : {
         "it" : {
@@ -9001,24 +9045,24 @@
         }
       }
     },
-    "Fork of [NotProton](https://github.com/NotProtonNot/NotProton)" : {
+    "Fork of [Bridgeplay](https://github.com/raymondchins/Bridgeplay)" : {
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fork di [NotProton](https://github.com/NotProtonNot/NotProton)"
+            "value" : "Fork di [Bridgeplay](https://github.com/raymondchins/Bridgeplay)"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Форк [NotProton](https://github.com/NotProtonNot/NotProton)"
+            "value" : "Форк [Bridgeplay](https://github.com/raymondchins/Bridgeplay)"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "[NotProton](https://github.com/NotProtonNot/NotProton) 的分支"
+            "value" : "[Bridgeplay](https://github.com/raymondchins/Bridgeplay) 的分支"
           }
         }
       }
@@ -10595,6 +10639,28 @@
         }
       }
     },
+    "Install from Downloads" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installa da Download"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установить из «Загрузок»"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从“下载”安装"
+          }
+        }
+      }
+    },
     "Install it into Steam below." : {
       "localizations" : {
         "it" : {
@@ -10767,6 +10833,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已安装。"
+          }
+        }
+      }
+    },
+    "Installed: %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installato: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установлено: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安装：%@"
           }
         }
       }
@@ -12983,6 +13071,28 @@
         }
       }
     },
+    "No dgVoodoo2 download found in Downloads." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun download di dgVoodoo2 trovato nella cartella Download."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В папке «Загрузки» нет загрузки dgVoodoo2."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“下载”文件夹中未找到 dgVoodoo2。"
+          }
+        }
+      }
+    },
     "No file at %@." : {
       "localizations" : {
         "it" : {
@@ -13377,6 +13487,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未包含。DXMT 仍可使用。"
+          }
+        }
+      }
+    },
+    "Not installed" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non installato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не установлено"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未安装"
           }
         }
       }
@@ -17690,6 +17822,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "运行环境 %@"
+          }
+        }
+      }
+    },
+    "Runs DirectX 8 and 9, DirectDraw and Glide games on DXMT or D3DMetal. Bridgeplay does not include it: download the official zip and Bridgeplay installs it from your Downloads folder. Then add BRIDGEPLAY_DGVOODOO=1 to a game's launch options in Steam." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esegue i giochi DirectX 8 e 9, DirectDraw e Glide su DXMT o D3DMetal. Bridgeplay non lo include: scarica lo zip ufficiale e Bridgeplay lo installa dalla cartella Download. Poi aggiungi BRIDGEPLAY_DGVOODOO=1 alle opzioni di avvio del gioco in Steam."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запускает игры на DirectX 8 и 9, DirectDraw и Glide через DXMT или D3DMetal. Bridgeplay не включает его: скачайте официальный zip, и Bridgeplay установит его из папки «Загрузки». Затем добавьте BRIDGEPLAY_DGVOODOO=1 в параметры запуска игры в Steam."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过 DXMT 或 D3DMetal 运行 DirectX 8 和 9、DirectDraw 以及 Glide 游戏。Bridgeplay 不包含它：请下载官方 zip，Bridgeplay 会从“下载”文件夹自动安装。然后在 Steam 中将 BRIDGEPLAY_DGVOODOO=1 添加到游戏的启动选项。"
           }
         }
       }
@@ -22720,6 +22874,28 @@
         }
       }
     },
+    "This is not an official dgVoodoo2 release Bridgeplay knows. Download it again from the link." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa non è una versione ufficiale di dgVoodoo2 che Bridgeplay conosce. Scaricala di nuovo dal link."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это не официальная версия dgVoodoo2, известная Bridgeplay. Скачайте её снова по ссылке."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这不是 Bridgeplay 认识的 dgVoodoo2 官方版本。请通过链接重新下载。"
+          }
+        }
+      }
+    },
     "This launch left no log." : {
       "localizations" : {
         "it" : {
@@ -24138,6 +24314,28 @@
         }
       }
     },
+    "Waiting for the download in Downloads…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In attesa del download nella cartella Download…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ожидание загрузки в папке «Загрузки»…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在等待“下载”文件夹中的下载…"
+          }
+        }
+      }
+    },
     "Waiting on a Bridgeplay fix." : {
       "localizations" : {
         "it" : {
@@ -24806,6 +25004,28 @@
         }
       }
     },
+    "[Bridgeplay for Sequoia](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia)" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[Bridgeplay for Sequoia](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[Bridgeplay for Sequoia](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[Bridgeplay for Sequoia](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia)"
+          }
+        }
+      }
+    },
     "[Buy CrossOver](https://www.codeweavers.com/crossover) to support Wine." : {
       "localizations" : {
         "it" : {
@@ -25156,6 +25376,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "不符合格式“%@”：%@"
+          }
+        }
+      }
+    },
+    "itself a fork of [NotProton](https://github.com/NotProtonNot/NotProton)" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "a sua volta fork di [NotProton](https://github.com/NotProtonNot/NotProton)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "который сам форк [NotProton](https://github.com/NotProtonNot/NotProton)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "后者是 [NotProton](https://github.com/NotProtonNot/NotProton) 的分支"
           }
         }
       }

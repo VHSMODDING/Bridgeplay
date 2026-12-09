@@ -355,6 +355,7 @@ enum FreeEngine {
                 detail: "The unpacked Wine loader is not the \(release.build) build Bridgeplay was made for."
             )
         }
+        DgVoodoo.layOut(root: install.crossOverRoot)
 
         try fm.createDirectory(at: engines, withIntermediateDirectories: true)
         if fm.fileExists(atPath: target.path(percentEncoded: false)) {

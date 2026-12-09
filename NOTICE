@@ -163,6 +163,9 @@ in app/Sources/BridgeplayApp/Model/FreeEngine.swift) when they are not there.
       https://github.com/3Shain/dxmt/releases/tag/v0.81, unmodified; docs/DXMT.md),
       Copyright (c) 2023-2026 Feifan He for CodeWeavers, LGPL-2.1-or-later. Its
       source is the upstream v0.81 tag.
+  dgVoodoo2 (https://dege.fw.hu/dgVoodoo2, freeware by Dege) is not distributed: its readme
+      does not allow bundling it in launchers. The user downloads the official zip; the app
+      checks its files against known pins and copies them on the user's own Mac.
   DXVK 3.2.1 and MoltenVK 1.4.3 from MetalVulkan v9.2 (dxvk-metalvulkan-v9.2.tar.gz,
       the unmodified files of https://github.com/metalsharp/MetalVulkan/releases/tag/v9.2
       repacked from zstd, on this fork's release of the same name). DXVK: Copyright (c)

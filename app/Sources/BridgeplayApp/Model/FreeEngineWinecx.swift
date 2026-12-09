@@ -869,6 +869,8 @@ enum FreeEngineWinecx {
         // Only links, and only to a Game Porting Toolkit the user installed. An engine
         // without one keeps Wine's own Direct3D and is complete, it just has no D3DMetal.
         WinecxD3DMetal.refresh(root: install.crossOverRoot, roots: gptkRoots)
+        // The user's own dgVoodoo2, when they installed it (DgVoodoo).
+        DgVoodoo.layOut(root: install.crossOverRoot)
 
         try fm.createDirectory(at: engines, withIntermediateDirectories: true)
         if fm.fileExists(atPath: target.path(percentEncoded: false)) {
