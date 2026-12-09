@@ -3,17 +3,42 @@
 </p>
 
 <p align="center">
-  <b>Windows-only Steam games on Apple Silicon, right inside the Steam you already use.</b><br>
-  Same library. Same Play button. No bottles, no second launcher.
+  <b>Bridgeplay for Sequoia: Windows-only Steam games on Apple Silicon Macs running macOS 15.</b><br>
+  Same library. Same Play button. No bottles, no second launcher. No need to move to macOS 26.
 </p>
 
 <p align="center">
   <a href="https://bridgeplay.dev"><img alt="Website" src="https://img.shields.io/badge/bridgeplay.dev-000?style=for-the-badge&logo=safari&logoColor=white"></a>
-  <a href="https://github.com/raymondchins/Bridgeplay/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/raymondchins/Bridgeplay?style=for-the-badge&logo=github&color=000&labelColor=1c1c1e"></a>
+  <a href="https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/VHSMODDING/Bridgeplay-for-Sequoia?style=for-the-badge&logo=github&color=000&labelColor=1c1c1e"></a>
   <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple_Silicon-M1_or_later-000?style=for-the-badge&logo=apple&logoColor=white">
   <img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15%2B-000?style=for-the-badge">
   <a href="LICENSE"><img alt="License GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-000?style=for-the-badge"></a>
 </p>
+
+## About this fork
+
+[Bridgeplay](https://github.com/raymondchins/Bridgeplay) by Raymond Chin needs macOS 26 Tahoe. **Bridgeplay for Sequoia** is the same app, kept in step with the original, that installs and runs on **macOS 15 Sequoia**.
+
+Most of Bridgeplay never needed macOS 26: the app, its Steam library and its tools were already built for macOS 15, and the features that do need Tahoe were already switched off on older systems. What held it back were version checks and the belief that the free WineCX engine could not start on Sequoia. It can: the engine downloads, sets up and runs on macOS 15.8.3 exactly as published, and Apple's D3DMetal from Game Porting Toolkit 4.0 beta 3 loads with it.
+
+What this fork changes:
+
+- The minimum system is macOS 15.0 everywhere: the app, the Setup Assistant, the build checks and the installer scripts.
+- The Setup Assistant installs the free WineCX engine with D3DMetal on Sequoia, as it does on Tahoe, and makes it Steam's default.
+- Nothing else. Every other file is the original's, and the fork follows its releases.
+
+| On macOS 15 Sequoia | |
+|---|---|
+| WineCX engine with D3DMetal (DirectX 11 and 12) | Works |
+| WineHQ engine with DXMT and DXVK | Works |
+| Your own CrossOver, through its Rosetta tools | Works if your CrossOver version runs on Sequoia |
+| Built-in frame generation (optical flow) | Works |
+| MetalFX frame interpolation, Metal 4 | Not available: these are macOS 26 features |
+| CrossOver FEX (ARM64 Wine) | Not available: needs macOS 26.5 |
+
+Tested so far: the engine installs, a Wine prefix boots, windows open and Steam lists the Windows library. Game reports on Sequoia are welcome in [Issues](https://github.com/VHSMODDING/Bridgeplay-for-Sequoia/issues). The technical details are in [docs/SEQUOIA.md](docs/SEQUOIA.md).
+
+The rest of this page is the original Bridgeplay description. Where it says to download from bridgeplay.dev, see [Install](#install) below instead: that download is the Tahoe build.
 
 > **Bridgeplay is a fork of [NotProton](https://github.com/NotProtonNot/NotProton)** by NotProtonNot. Games run on CodeWeavers' open-source Wine, the engine behind [CrossOver](https://www.codeweavers.com/crossover), and Apple's Game Porting Toolkit. I'm not affiliated with either. If CrossOver works for you, buy it: that money is a big part of what keeps Wine on the Mac moving. Bridgeplay is a hobby project I maintain part-time, so support is best-effort. Full list in [Credits](#credits) and [Support Wine](#support-wine).
 
@@ -66,14 +91,14 @@ To add yours: after you play, Bridgeplay asks once per game *How did it run?* On
 
 ## Install
 
-1. **Download Bridgeplay** from [bridgeplay.dev](https://bridgeplay.dev): `Bridgeplay.dmg`, notarized by Apple.
-2. **Drag Bridgeplay into Applications** and open it. macOS asks once whether to open an app downloaded from the internet: click **Open**. It needs an admin account.
+1. **Build Bridgeplay for Sequoia** from this repository: run `scripts/build-local.sh` at its root (requirements in [docs/BUILD-LOCAL.md](docs/BUILD-LOCAL.md)). The app comes out in `build/Bridgeplay.app`. The `Bridgeplay.dmg` on bridgeplay.dev is the original build and does not open on Sequoia.
+2. **Move Bridgeplay into Applications** and open it. It needs an admin account.
 3. **Follow the Setup Assistant**: Rosetta, Apple's graphics (Download fetches them, and Steam from Valve if it's missing), Steam sign-in, App Management and a couple of other standard macOS prompts. Every download is verified: Bridgeplay's signature or pinned hashes for its own files and the engine, Apple's signature for the toolkit's files, Valve's for Steam. Setup modifies your Steam app; see [What Bridgeplay changes in Steam](#what-bridgeplay-changes-in-steam).
 4. **Press Play** on any Windows game in Steam. The first time you use a controller, allow Steam's Input Monitoring request.
 
 Each game's Bridgeplay settings (graphics backend, performance overlay, frame rate limit, scaling filter, DLSS, frame generation, controllers) are in Steam: right-click the game, **Properties… › Bridgeplay**.
 
-Updates install themselves: Bridgeplay, its patch in Steam and the engine. **Refresh** on the Status page checks on demand.
+Updates install themselves: Bridgeplay, its patch in Steam and the engine. **Refresh** on the Status page checks on demand. On Sequoia, app updates from the original project are not offered, since they require macOS 26: update by building this repository again. The engine and the Steam patch still update themselves.
 
 The Setup Assistant's graphics download carries Apple's Game Porting Toolkit redistributables, unmodified, under Apple's own license; [docs/GPTK-LICENSE.md](docs/GPTK-LICENSE.md) records how Bridgeplay handles it. You can use your own copy from Apple instead. Bridgeplay is free and non-commercial.
 
@@ -90,7 +115,7 @@ The Setup Assistant's graphics download carries Apple's Game Porting Toolkit red
 | | |
 |---|---|
 | Mac | Apple Silicon, M1 or later. Intel Macs are not supported. |
-| macOS | 15 Sequoia or later. On Sequoia some features are missing, see [docs/SEQUOIA.md](docs/SEQUOIA.md) |
+| macOS | 15 Sequoia or later. On Sequoia, MetalFX frame interpolation, Metal 4 and CrossOver FEX are missing, see [docs/SEQUOIA.md](docs/SEQUOIA.md) |
 | Steam | A Steam account. Windows games install from Steam as usual. |
 | Download | About 630 MB: a 22 MB disk image, then about 610 MB that the Setup Assistant fetches: the WineCX engine (461 MB), Valve's Steam files (101 MB) and Apple's graphics with DXMT and DXVK (47 MB). Installing Rosetta 2 and Steam, and signing in to Steam, need internet. |
 
@@ -160,6 +185,7 @@ Bridgeplay is a fork of [NotProton](https://github.com/NotProtonNot/NotProton) b
 - **Controllers and Game Mode:** [sn0wst0rm](https://github.com/sn0wst0rm) wrote the DualSense Bluetooth bridge, Steam rumble forwarding and game-mode host that Bridgeplay 0.7.51 and earlier shipped. They are paused until NotProton merges the same work ([NotProton#90](https://github.com/NotProtonNot/NotProton/pull/90)).
 - **Libraries:** [Dobby](https://github.com/jmpews/Dobby) (Apache-2.0), [Sparkle](https://sparkle-project.org) (MIT), [SDL](https://www.libsdl.org) (zlib), [cJSON](https://github.com/DaveGamble/cJSON) (MIT) and Orson Peters' [ed25519](https://github.com/orlp/ed25519) (zlib).
 - **Bridgeplay:** [everyone who has contributed](https://github.com/raymondchins/Bridgeplay/graphs/contributors).
+- **Bridgeplay for Sequoia:** the macOS 15 port is maintained by [VHSMODDING](https://github.com/VHSMODDING).
 
 NotProton in turn thanks the people who came before it, among them Nat Brown's Kaon, mont127's Neutron and Gio's work on Steam Play in Mac Steam; see [docs/UPSTREAM.md](docs/UPSTREAM.md).
 

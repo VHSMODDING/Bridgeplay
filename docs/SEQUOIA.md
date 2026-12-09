@@ -1,6 +1,6 @@
 # Running on macOS 15 Sequoia
 
-This branch lowers the minimum from macOS 26 to macOS 15. The app, the dylib and the
+Bridgeplay for Sequoia lowers the minimum from macOS 26 to macOS 15. The app, the dylib and the
 helpers were already compiled for 15.0; what held them at 26 were the version gates and
 a few prebuilt Wine files.
 
@@ -37,7 +37,12 @@ downloaded, sha256 unchanged:
   without Bridgeplay's own four `.so` files laid in;
 - D3DMetal from GPTK 4.0 beta 3 (minos 14.0; only `libdxccontainer.dylib` says 26.4) loads.
 
-Not tested yet: a game through Steam, D3DMetal rendering a D3D12 game, msync under load.
+The app itself was then run on the same Mac: the Setup Assistant downloaded and set up
+WineCX 11.17, linked D3DMetal 4.0b3 into it and made it Steam's default, and Steam started
+with Bridgeplay's hooks and listed the Windows library.
+
+Not tested yet: a game through Steam, D3DMetal rendering a D3D12 game, msync under load,
+and the opt-in WineCX 11.23 release.
 
 `FreeEngineWinecx.isSupported` is now `true`. Set it back to the macOS 26 check to fall back
 to the WineHQ engine on Sequoia: Setup then installs WineHQ instead, Status doesn't offer
