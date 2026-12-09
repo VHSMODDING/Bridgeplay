@@ -596,7 +596,8 @@ static int out_expand(np_out_t *o, const char *replace, const np_cap_t *caps) {
 #define NP_TIP_FG_UI "npL(\"Parts that are the same in both real frames, like a HUD or menu, are copied as they are and never warped. Where the motion guess is unsure, the nearest real frame is used.\",\"两帧真实画面中相同的部分（如 HUD 或菜单）会原样保留，不做变形。运动估计不确定的地方使用最近的真实帧。\",\"Le parti uguali nei due fotogrammi reali, come HUD o menu, vengono copiate così come sono, senza deformarle. Dove la stima del movimento è incerta si usa il fotogramma reale più vicino.\",\"Части, одинаковые в обоих настоящих кадрах, например HUD или меню, копируются как есть, без искажений. Там, где оценка движения неуверенная, берётся ближайший настоящий кадр.\")"
 #define NP_TIP_FG_FALLBACK "npL(\"When motion is too fast to follow, the nearest real frame is shown in place of each made-up one, so fast scenes don't smear.\",\"运动太快无法跟踪时，用最近的真实帧代替生成的帧，避免快速场景出现拖影。\",\"Quando il movimento è troppo veloce da seguire, al posto di ogni fotogramma generato si mostra quello reale più vicino, così le scene rapide non si impastano.\",\"Когда движение слишком быстрое, вместо каждого сгенерированного кадра показывается ближайший настоящий, и быстрые сцены не смазываются.\")"
 #define NP_TIP_FG_ENGINE "npL(\"Built-in optical flow is Bridgeplay's own method and follows the Mode. MetalFX uses Apple's frame interpolation on macOS 26 or later and adds one frame per real frame whatever the Mode.\",\"内置光流是 Bridgeplay 自己的方法，按模式插帧。MetalFX 使用 Apple 的插帧功能（需要 macOS 26 或更高版本），无论模式如何，每个真实帧只插一帧。\",\"Flusso ottico integrato è il metodo di Bridgeplay e segue la Modalità. MetalFX usa l'interpolazione di Apple su macOS 26 o successivo e aggiunge un fotogramma per ogni reale, qualunque sia la Modalità.\",\"Встроенный оптический поток это собственный метод Bridgeplay, он следует режиму. MetalFX использует интерполяцию кадров Apple на macOS 26 и новее и добавляет один кадр на каждый настоящий при любом режиме.\")"
-#define NP_TIP_DGV "npL(\"For DirectX 8 and 9, DirectDraw and Glide games. Needs dgVoodoo2, installed from Bridgeplay's settings. Not used with DXVK.\",\"用于 DirectX 8 和 9、DirectDraw 及 Glide 游戏。需要先在 Bridgeplay 设置中安装 dgVoodoo2。使用 DXVK 时不生效。\",\"Per i giochi DirectX 8 e 9, DirectDraw e Glide. Richiede dgVoodoo2, installato dalle impostazioni di Bridgeplay. Non usato con DXVK.\",\"Для игр на DirectX 8 и 9, DirectDraw и Glide. Нужен dgVoodoo2, установленный в настройках Bridgeplay. Не используется с DXVK.\")"
+#define NP_L_DGV "npL(\"dgVoodoo2 (old DirectX 8 and 9, Glide games)\",\"dgVoodoo2（旧 DirectX 8 和 9、Glide 游戏）\",\"dgVoodoo2 (vecchi giochi DirectX 8 e 9, Glide)\",\"dgVoodoo2 (старые игры DirectX 8 и 9, Glide)\")"
+#define NP_TIP_DGV "npL(\"Needs dgVoodoo2, installed from Bridgeplay's settings (Bridgeplay menu, Settings, dgVoodoo2).\",\"需要先在 Bridgeplay 设置中安装 dgVoodoo2（Bridgeplay 菜单 › 设置 › dgVoodoo2）。\",\"Richiede dgVoodoo2, installato dalle impostazioni di Bridgeplay (menu Bridgeplay, Impostazioni, dgVoodoo2).\",\"Нужен dgVoodoo2, установленный в настройках Bridgeplay (меню Bridgeplay › Настройки › dgVoodoo2).\")"
 #define NP_TIP_GFX "npL(\"How the game's Windows graphics (DirectX) are turned into Metal for your Mac. Automatic uses what Bridgeplay set for this game; try another one if the game crashes or draws wrong.\",\"决定如何把游戏的 Windows 图形（DirectX）转换为 Mac 的 Metal。自动会使用 Bridgeplay 为这款游戏设定的方式；游戏崩溃或画面错误时可以换一个试试。\",\"Come la grafica Windows del gioco (DirectX) viene tradotta in Metal per il Mac. Automatico usa quanto impostato da Bridgeplay per questo gioco; provane un altro se il gioco va in crash o si vede male.\",\"Как графика Windows (DirectX) игры переводится в Metal для Mac. «Автоматически» использует вариант, заданный Bridgeplay для этой игры; попробуйте другой, если игра вылетает или рисует неправильно.\")"
 #define NP_TIP_DLSS "npL(\"Lets games that offer NVIDIA DLSS turn it on, with Apple's MetalFX doing the upscaling.\",\"让支持 NVIDIA DLSS 的游戏可以开启它，由 Apple 的 MetalFX 完成放大。\",\"Permette ai giochi con NVIDIA DLSS di attivarlo, con l'upscaling fatto da MetalFX di Apple.\",\"Позволяет играм с NVIDIA DLSS включить его, а масштабирование выполняет MetalFX от Apple.\")"
 #define NP_TIP_NVAPI "npL(\"Tells the game it runs on an NVIDIA GeForce RTX 4090, since games offer DLSS only on NVIDIA cards. Some games then take NVIDIA-only paths and crash.\",\"告诉游戏它运行在 NVIDIA GeForce RTX 4090 上，因为游戏只在 NVIDIA 显卡上提供 DLSS。有些游戏因此走 NVIDIA 专用路径而崩溃。\",\"Fa credere al gioco di girare su una NVIDIA GeForce RTX 4090, perché i giochi offrono DLSS solo su schede NVIDIA. Alcuni giochi così usano percorsi solo NVIDIA e vanno in crash.\",\"Сообщает игре, что она работает на NVIDIA GeForce RTX 4090, ведь игры предлагают DLSS только на картах NVIDIA. Некоторые игры из-за этого идут по путям только для NVIDIA и вылетают.\")"
@@ -769,8 +770,10 @@ static int out_expand(np_out_t *o, const char *replace, const np_cap_t *caps) {
        shows that one, and a pick from the menu drops it. */ \
     "pb=g(\"BRIDGEPLAY_BACKEND\"),bv=/^(dxmt|dxvk|wined3d|d3dmetal)$/.test(pb)?pb:g(\"CX_GRAPHICS_BACKEND\")," \
     "b=fex&&\"d3dmetal\"===bv?\"\":bv," \
-    "dm=!fex&&(\"\"===b||\"d3dmetal\"===b)," \
-    "dx=\"\"===b||\"dxmt\"===b," \
+    /* dgVoodoo2 is an entry of its own: DGVOODOO=1 on any backend but DXVK, which ignores it. */ \
+    "gv=\"dxvk\"!==b&&\"1\"===ev(\"BRIDGEPLAY_DGVOODOO\"),bs=gv?\"dgvoodoo\":b," \
+    "dm=!gv&&!fex&&(\"\"===b||\"d3dmetal\"===b)," \
+    "dx=!gv&&(\"\"===b||\"dxmt\"===b)," \
     "sw=\"1\"===g(\"DXMT_METALFX_SPATIAL_SWAPCHAIN\")," \
     "F=\"d3d11.metalSpatialUpscaleFactor=\"," \
     "fe=g(\"DXMT_CONFIG\").split(\";\").filter(e=>e.trim())," \
@@ -787,7 +790,8 @@ static int out_expand(np_out_t *o, const char *replace, const np_cap_t *caps) {
     "{data:\"d3dmetal\",label:\"D3DMetal\"}," \
     "{data:\"dxmt\",label:\"DXMT\"}," \
     "{data:\"dxvk\",label:\"DXVK\"}," \
-    "{data:\"wined3d\",label:\"WineD3D\"}].filter(x=>!fex||x.data!==\"d3dmetal\")," \
+    "{data:\"wined3d\",label:\"WineD3D\"}," \
+    "{data:\"dgvoodoo\",label:" NP_L_DGV "}].filter(x=>!fex||x.data!==\"d3dmetal\")," \
     /* The settings Game Defaults in the app also sets: the ones this game sets for itself, \
        which Use Bridgeplay defaults drops (DXMT_CONFIG keeps entries other than the factor). */ \
     "OV=[\"CX_GRAPHICS_BACKEND\",\"MTL_HUD_ENABLED\",\"D3DM_ENABLE_METALFX\",\"DXMT_ENABLE_NVEXT\"," \
@@ -819,18 +823,19 @@ static int out_expand(np_out_t *o, const char *replace, const np_cap_t *caps) {
     "ref:e=>e&&MSCXVerdictRow(e,t.unAppID)},\"npverdict\")," \
     "typeof MSCXPrefixRow==\"function\"&&(0," RT ".jsx)(\"div\",{className:\"MSCXRow\",ref:e=>e&&MSCXPrefixRow(e,t.unAppID)},\"npstate\")," \
     "(0," RT ".jsxs)(" BARREL ".XY,{label:I(npL(\"Graphics\",\"图形\",\"Grafica\",\"Графика\")," NP_TIP_GFX "),children:[" \
-    "(0," RT ".jsx)(" BARREL ".m,{rgOptions:B,selectedOption:b," \
-    "onChange:v=>s([[\"CX_GRAPHICS_BACKEND\",v.data],[\"BRIDGEPLAY_BACKEND\",\"\"]]" \
-    ".concat(\"\"===v.data||\"d3dmetal\"===v.data?[]:[[\"D3DM_ENABLE_METALFX\",\"\"],[\"BRIDGEPLAY_NVAPI\",\"\"]])" \
-    ".concat(\"\"===v.data||\"dxmt\"===v.data?[]:" \
+    "(0," RT ".jsx)(" BARREL ".m,{rgOptions:B,selectedOption:bs," \
+    "onChange:v=>{const q=\"dgvoodoo\"===v.data,e=q?(fex?\"dxmt\":\"d3dmetal\"):v.data,o=\"1\"===dv(\"BRIDGEPLAY_DGVOODOO\");" \
+    "s([[\"CX_GRAPHICS_BACKEND\",e],[\"BRIDGEPLAY_BACKEND\",\"\"],[\"BRIDGEPLAY_DGVOODOO\",q?(o?\"\":\"1\"):(o?\"0\":\"\")]]" \
+    ".concat(!q&&(\"\"===e||\"d3dmetal\"===e)?[]:[[\"D3DM_ENABLE_METALFX\",\"\"],[\"BRIDGEPLAY_NVAPI\",\"\"]])" \
+    ".concat(!q&&(\"\"===e||\"dxmt\"===e)?[]:" \
     "[[\"DXMT_METALFX_SPATIAL_SWAPCHAIN\",\"\"],[\"DXMT_CONFIG\",fx(\"\")]])" \
-    ".concat(\"dxmt\"===v.data?[]:[[\"DXMT_ENABLE_NVEXT\",\"\"]]))})," \
+    ".concat(!q&&\"dxmt\"===e?[]:[[\"DXMT_ENABLE_NVEXT\",\"\"]]))}})," \
+    "gv&&H(" NP_TIP_DGV ")," \
     "dm&&T([\"D3DM_ENABLE_METALFX\"],I(\"DLSS\"," NP_TIP_DLSS "),\"1\")," \
     /* NVAPI=1 is a shipped default; off writes BRIDGEPLAY_NVAPI=0, which wins over every conf. */ \
     "dm&&T([\"BRIDGEPLAY_NVAPI\"],I(npL(\"NVIDIA GPU for DLSS\",\"为 DLSS 报告 NVIDIA GPU\",\"GPU NVIDIA per DLSS\",\"GPU NVIDIA для DLSS\")," NP_TIP_NVAPI "),\"1\",\"0\")," \
     "dm&&H(npL(\"Turn off if the game crashes.\",\"游戏崩溃时请关闭。\",\"Disattiva se il gioco va in crash.\",\"Отключите при вылетах.\"))," \
-    "\"dxmt\"===b&&T([\"DXMT_ENABLE_NVEXT\"],I(\"DLSS\"," NP_TIP_DLSS "),\"1\")," \
-    "\"dxvk\"!==b&&T([\"BRIDGEPLAY_DGVOODOO\"],I(\"dgVoodoo2\"," NP_TIP_DGV "),\"1\",\"0\")," \
+    "!gv&&\"dxmt\"===b&&T([\"DXMT_ENABLE_NVEXT\"],I(\"DLSS\"," NP_TIP_DLSS "),\"1\")," \
     "T([\"BRIDGEPLAY_RETINA\"],I(npL(\"High Resolution\",\"高分辨率\",\"Alta risoluzione\",\"Высокое разрешение\")," NP_TIP_RETINA "),\"1\",\"0\")" \
     "]},\"gfx\")," \
     "PO(I(" NP_L_PO_TITLE "," NP_TIP_PO ")," NP_L_PO_OPTIONS ")," \

@@ -15,7 +15,7 @@ struct DgVoodooSection: View {
             StatusRow(
                 title: "dgVoodoo2",
                 value: value,
-                detail: String(localized: "Runs DirectX 8 and 9, DirectDraw and Glide games on DXMT or D3DMetal. Bridgeplay does not include it: download the official zip and Bridgeplay installs it from your Downloads folder. Then add BRIDGEPLAY_DGVOODOO=1 to a game's launch options in Steam."),
+                detail: String(localized: "Runs DirectX 8 and 9, DirectDraw and Glide games on DXMT or D3DMetal. Bridgeplay does not include it: download the official zip and Bridgeplay installs it from your Downloads folder. Then pick dgVoodoo2 in the Graphics list of a game's Bridgeplay settings in Steam."),
                 secondaryAction: StatusAction(label: String(localized: "Install from Downloads")) { installNow(quiet: false) },
                 action: StatusAction(label: String(localized: "Download dgVoodoo2…")) { download() }
             )

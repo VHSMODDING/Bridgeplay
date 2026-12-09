@@ -81,8 +81,10 @@ et ne le télécharge pas :
   filigrane), puis le pose dans chaque moteur (`lib/notproton-backends/dgvoodoo/`) et dans chaque
   copie de moteur sous `runners/crossover-*/CrossOver/`, d'où les jeux tournent vraiment (oubli
   corrigé en 0.7.80). Un moteur réinstallé le récupère, et l'ouverture des Réglages le repose.
-- Par jeu : la case « dgVoodoo2 » sous Graphics dans les réglages Bridgeplay du jeu dans Steam
-  (`dylib/feats/webpatch.c`, test `dylib/tests/panel-behavior/dgvoodoo.js`, cachée sur DXVK),
+- Par jeu : l'entrée « dgVoodoo2 » de la liste Graphics dans les réglages Bridgeplay du jeu dans
+  Steam, à côté de D3DMetal, DXMT, DXVK et WineD3D, pour pouvoir tout essayer au même endroit
+  (`dylib/feats/webpatch.c`, test `dylib/tests/panel-behavior/dgvoodoo.js`). Elle écrit
+  `BRIDGEPLAY_DGVOODOO=1` avec D3DMetal (DXMT sous FEX) ; choisir une autre entrée l'enlève.
   ou `BRIDGEPLAY_DGVOODOO=1` dans les options de lancement Steam, ou `DGVOODOO=1` dans le
   fichier de réglages du jeu. Le script copie `d3d8`, `d3d9`, `ddraw`, `d3dimm` et Glide dans le
   préfixe en natifs, et met le conf dans `AppData\Roaming\dgVoodoo` s'il n'y en a pas déjà un

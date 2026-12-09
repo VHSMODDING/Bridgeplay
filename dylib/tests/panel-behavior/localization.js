@@ -49,7 +49,7 @@ for (const form of Object.keys(FORMS)) {
         t('Detailed', '详细', 'Dettagliato', 'Подробно'),
         t('Metal HUD', 'Metal 性能监视器', 'Metal HUD', 'Metal HUD')]);
       assert.deepEqual(dropdowns[0].props.rgOptions.map(o => o.data),
-        ['', 'd3dmetal', 'dxmt', 'dxvk', 'wined3d']);
+        ['', 'd3dmetal', 'dxmt', 'dxvk', 'wined3d', 'dgvoodoo']);
       assert(nodes.some(n => n.props.label === t('Graphics', '图形', 'Grafica', 'Графика')));
       assert(nodes.some(n => n.type === 'Section' && n.props.label === t('Controller', '控制器', 'Controller', 'Контроллер')));
       const pad = nodes.find(n => n.type === 'Dropdown' &&

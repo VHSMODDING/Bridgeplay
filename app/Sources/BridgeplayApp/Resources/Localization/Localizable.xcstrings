@@ -17848,24 +17848,24 @@
         }
       }
     },
-    "Runs DirectX 8 and 9, DirectDraw and Glide games on DXMT or D3DMetal. Bridgeplay does not include it: download the official zip and Bridgeplay installs it from your Downloads folder. Then add BRIDGEPLAY_DGVOODOO=1 to a game's launch options in Steam." : {
+    "Runs DirectX 8 and 9, DirectDraw and Glide games on DXMT or D3DMetal. Bridgeplay does not include it: download the official zip and Bridgeplay installs it from your Downloads folder. Then pick dgVoodoo2 in the Graphics list of a game's Bridgeplay settings in Steam." : {
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esegue i giochi DirectX 8 e 9, DirectDraw e Glide su DXMT o D3DMetal. Bridgeplay non lo include: scarica lo zip ufficiale e Bridgeplay lo installa dalla cartella Download. Poi aggiungi BRIDGEPLAY_DGVOODOO=1 alle opzioni di avvio del gioco in Steam."
+            "value" : "Esegue i giochi DirectX 8 e 9, DirectDraw e Glide su DXMT o D3DMetal. Bridgeplay non lo include: scarica lo zip ufficiale e Bridgeplay lo installa dalla cartella Download. Poi scegli dgVoodoo2 nell'elenco Grafica delle impostazioni Bridgeplay del gioco in Steam."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запускает игры на DirectX 8 и 9, DirectDraw и Glide через DXMT или D3DMetal. Bridgeplay не включает его: скачайте официальный zip, и Bridgeplay установит его из папки «Загрузки». Затем добавьте BRIDGEPLAY_DGVOODOO=1 в параметры запуска игры в Steam."
+            "value" : "Запускает игры на DirectX 8 и 9, DirectDraw и Glide через DXMT или D3DMetal. Bridgeplay не включает его: скачайте официальный zip, и Bridgeplay установит его из папки «Загрузки». Затем выберите dgVoodoo2 в списке «Графика» в настройках Bridgeplay для игры в Steam."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "通过 DXMT 或 D3DMetal 运行 DirectX 8 和 9、DirectDraw 以及 Glide 游戏。Bridgeplay 不包含它：请下载官方 zip，Bridgeplay 会从“下载”文件夹自动安装。然后在 Steam 中将 BRIDGEPLAY_DGVOODOO=1 添加到游戏的启动选项。"
+            "value" : "通过 DXMT 或 D3DMetal 运行 DirectX 8 和 9、DirectDraw 及 Glide 游戏。Bridgeplay 不附带它：请下载官方 zip，Bridgeplay 会从“下载”文件夹自动安装。然后在 Steam 中该游戏的 Bridgeplay 设置里，从“图形”列表选择 dgVoodoo2。"
           }
         }
       }

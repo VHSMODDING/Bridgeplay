@@ -225,8 +225,8 @@ for (const form of Object.keys(FORMS)) {
     const nodes = walk(P({ details: details('') }));
     const adv = nodes.find(n => n.type === 'details');
     tf.ok(!walk(adv.props.children).some(n => n.type === 'div' && n.props.ref), 'it is not inside Advanced');
-    tf.ok(nodes.filter(n => n.type === 'Toggle').length === 8 && nodes.filter(n => n.type === 'Section').length === 7,
-          'the panel keeps its eight toggles in seven sections');
+    tf.ok(nodes.filter(n => n.type === 'Toggle').length === 7 && nodes.filter(n => n.type === 'Section').length === 7,
+          'the panel keeps its seven toggles in seven sections');
   } finally {
     delete globalThis.MSCXVerdictFor;
     delete globalThis.MSCXVerdictRow;
